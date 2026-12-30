@@ -275,14 +275,223 @@
     .cli-scroll::-webkit-scrollbar { width: 4px; }
     .cli-scroll::-webkit-scrollbar-thumb { background: var(--rule-strong); }
 
+    /* =====================================================================
+       EDITORIAL ANIMATIONS (60fps GPU-accelerated, prefers-reduced-motion safe)
+       ===================================================================== */
+    :root {
+      --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* 1. Staggered mask-reveal on initial load */
+    .mask-wrap {
+      overflow: hidden;
+      display: block;
+    }
+    .mask-line {
+      display: block;
+      transform: translateY(105%);
+      opacity: 0;
+      will-change: transform, opacity;
+      transition: transform 0.78s var(--ease-editorial), opacity 0.55s ease;
+    }
+    body.is-loaded .mask-line {
+      transform: translateY(0%);
+      opacity: 1;
+    }
+    .delay-1 { transition-delay: 0.04s; }
+    .delay-2 { transition-delay: 0.14s; }
+    .delay-3 { transition-delay: 0.24s; }
+    .delay-4 { transition-delay: 0.34s; }
+    .delay-5 { transition-delay: 0.44s; }
+
+    /* 2. Scroll-triggered hairline draw (left -> right) & row reveal */
+    .draw-rule {
+      position: relative;
+    }
+    .draw-rule::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1px;
+      background-color: var(--rule);
+      transform-origin: left center;
+      transform: scaleX(0);
+      transition: transform 0.72s var(--ease-editorial);
+      pointer-events: none;
+    }
+    .draw-rule.in-view::after {
+      transform: scaleX(1);
+    }
+
+    .reveal-row {
+      opacity: 0;
+      transform: translateY(12px);
+      will-change: transform, opacity;
+      transition: opacity 0.52s ease, transform 0.62s var(--ease-editorial);
+    }
+    .reveal-row.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* 3. Tactile underline sweep on editorial links */
+    .editorial-link {
+      position: relative;
+      display: inline-block;
+      padding-bottom: 2px;
+      border-bottom: 1px solid var(--rule-strong);
+      transition: color 0.2s ease;
+    }
+    .editorial-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 1px;
+      background-color: var(--accent);
+      transform: scaleX(0);
+      transform-origin: right center;
+      transition: transform 0.28s var(--ease-editorial);
+    }
+    .editorial-link:hover {
+      color: var(--accent);
+    }
+    .editorial-link:hover::after {
+      transform: scaleX(1);
+      transform-origin: left center;
+    }
+
+    /* 4. Reading progress hairline fixed beneath header */
+    #reading-progress {
+      position: absolute;
+      left: 0;
+      bottom: -1px;
+      height: 2px;
+      width: 100%;
+      background-color: var(--accent);
+      transform-origin: left center;
+      transform: scaleX(0);
+      will-change: transform;
+      pointer-events: none;
+      z-index: 40;
+    }
+
+    /* 5. Mode switch ink-wipe / opacity crossfade */
+    #mode-wipe {
+      position: fixed;
+      inset: 0;
+      background-color: var(--accent);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 55;
+      transform: scaleY(0);
+      transform-origin: top center;
+      transition: transform 0.34s var(--ease-editorial), opacity 0.28s ease;
+    }
+    #mode-wipe.active {
+      opacity: 0.14;
+      transform: scaleY(1);
+    }
+    main {
+      transition: opacity 0.24s ease;
+    }
+    body.mode-switching main {
+      opacity: 0.55;
+    }
+
+    /* Smooth Ctrl+K / Pitch modal backdrop + panel transition */
+    #cmd-modal,
+    #pitch-modal {
+      display: flex;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+    #cmd-modal > div,
+    #pitch-modal > div {
+      transform: translateY(-10px);
+      transition: transform 0.28s var(--ease-editorial);
+    }
+    #cmd-modal.closed,
+    #pitch-modal.closed {
+      display: flex;
+      opacity: 0;
+      pointer-events: none;
+    }
+    #cmd-modal.open,
+    #pitch-modal.open {
+      display: flex;
+      opacity: 1;
+      pointer-events: auto;
+    }
+    #cmd-modal.open > div,
+    #pitch-modal.open > div {
+      transform: translateY(0);
+    }
+
+    /* 6. Subtle blinking NOW dot & CLI cursor */
+    @keyframes editorial-blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0.22; }
+    }
+    .now-dot {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      background-color: var(--accent);
+      margin-right: 6px;
+      vertical-align: middle;
+      animation: editorial-blink 1.6s steps(1, end) infinite;
+    }
+    .cli-cursor {
+      display: inline-block;
+      width: 7px;
+      height: 1em;
+      background-color: var(--accent);
+      vertical-align: -2px;
+      margin-left: 2px;
+      animation: editorial-blink 1.05s steps(1, end) infinite;
+    }
+
     @media (prefers-reduced-motion: reduce) {
-      * { transition-duration: 0.01ms !important; }
+      .mask-line,
+      .reveal-row,
+      .draw-rule::after,
+      .editorial-link::after,
+      #reading-progress,
+      #mode-wipe,
+      #dossier-panel,
+      #cmd-modal,
+      #cmd-modal > div,
+      #pitch-modal,
+      #pitch-modal > div,
+      .accordion-body {
+        transition: none !important;
+        animation: none !important;
+      }
+      .mask-line,
+      .reveal-row {
+        transform: none !important;
+        opacity: 1 !important;
+      }
+      .draw-rule::after {
+        transform: scaleX(1) !important;
+      }
+      .now-dot,
+      .cli-cursor {
+        animation: none !important;
+      }
     }
   </style>
 </head>
 <body data-mode="builder" class="min-h-screen flex flex-col antialiased">
   <!-- Subtle paper grain -->
   <div class="paper-grain" aria-hidden="true"></div>
+  <!-- Mode switch ink-wipe overlay -->
+  <div id="mode-wipe" aria-hidden="true"></div>
 
   <!-- =====================================================================
        MASTHEAD & PERSISTENT HEADER
@@ -337,15 +546,17 @@
     </div>
 
     <!-- Subtle NOW status strip -->
-    <div class="rule-t" style="background-color: var(--bg-alt);">
+    <div class="rule-t relative" style="background-color: var(--bg-alt);">
       <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-1.5 flex items-center justify-between gap-4">
         <p class="font-mono text-[10px] sm:text-[11px] tracking-[0.04em] truncate" style="color: var(--ink-secondary);">
-          <span style="color: var(--accent);">NOW</span> — Shipping TransportBook on Google Play Console &amp; hardening SchoolFlow ahead of pilot onboarding.
+          <span class="now-dot" aria-hidden="true"></span><span style="color: var(--accent);">NOW</span> — Shipping TransportBook on Google Play Console &amp; hardening SchoolFlow ahead of pilot onboarding.
         </p>
         <span id="eat-clock-mobile" class="lg:hidden font-mono text-[10px] tabular-nums shrink-0" style="color: var(--ink-muted);">
           --:-- EAT
         </span>
       </div>
+      <!-- Scroll-depth reading progress hairline -->
+      <div id="reading-progress" aria-hidden="true"></div>
     </div>
   </header>
 
@@ -356,39 +567,42 @@
          ===================================================================== -->
     <section class="pt-12 pb-12 sm:pt-20 sm:pb-16 lg:pt-24 lg:pb-20">
       <div class="max-w-5xl">
-        <p class="font-mono text-[11px] tracking-[0.16em] uppercase mb-5" style="color: var(--accent);">
-          <span id="hero-kicker">Archival Dossier / 2026 Builder Edition</span>
+        <p class="mask-wrap font-mono text-[11px] tracking-[0.16em] uppercase mb-5" style="color: var(--accent);">
+          <span id="hero-kicker" class="mask-line delay-1">Archival Dossier / 2026 Builder Edition</span>
         </p>
         <h1 class="font-serif text-5xl sm:text-6xl lg:text-[5.15rem] leading-[0.98] tracking-[-0.02em] font-normal mb-7">
-          I build things, break things, and occasionally fix the things I broke.
+          <span class="mask-wrap"><span class="mask-line delay-2">I build things, break things,</span></span>
+          <span class="mask-wrap"><span class="mask-line delay-3">and occasionally fix the things I broke.</span></span>
         </h1>
-        <p class="font-serif italic text-xl sm:text-2xl lg:text-[1.75rem] leading-[1.35] max-w-3xl mb-9" style="color: var(--ink-secondary);">
-          &ldquo;You dream it, hallucinate the roadmap, and ignore the edge cases. I build it, harden it, and make sure it doesn&rsquo;t crash on launch day.&rdquo;
+        <p class="mask-wrap font-serif italic text-xl sm:text-2xl lg:text-[1.75rem] leading-[1.35] max-w-3xl mb-9" style="color: var(--ink-secondary);">
+          <span class="mask-line delay-4">&ldquo;You dream it, hallucinate the roadmap, and ignore the edge cases. I build it, harden it, and make sure it doesn&rsquo;t crash on launch day.&rdquo;</span>
         </p>
 
-        <div class="flex flex-wrap items-center gap-6 sm:gap-8 font-mono text-xs tracking-[0.08em] uppercase">
-          <a href="#ledger" class="editorial-link">[ Read the Ledger ]</a>
-          <button
-            onclick="openPitchModal()"
-            class="editorial-link cursor-pointer"
-            style="color: var(--accent); border-color: var(--accent);"
-          >
-            [ Pitch Your Delusion ]
-          </button>
-          <a
-            id="hero-cv-link"
-            href="./Faraj_Omar_CV.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="editorial-link"
-          >
-            [ View CV ↗ ]
-          </a>
+        <div class="mask-wrap">
+          <div class="mask-line delay-5 flex flex-wrap items-center gap-6 sm:gap-8 font-mono text-xs tracking-[0.08em] uppercase">
+            <a href="#ledger" class="editorial-link">[ Read the Ledger ]</a>
+            <button
+              onclick="openPitchModal()"
+              class="editorial-link cursor-pointer"
+              style="color: var(--accent); border-color: var(--accent);"
+            >
+              [ Pitch Your Delusion ]
+            </button>
+            <a
+              id="hero-cv-link"
+              href="./Faraj_Omar_CV.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="editorial-link"
+            >
+              [ View CV ↗ ]
+            </a>
+          </div>
         </div>
       </div>
 
       <!-- Key Numbers / Proof Strip (4 hairline-divided columns, no boxes) -->
-      <div class="mt-14 sm:mt-16 rule-t rule-b grid grid-cols-2 lg:grid-cols-4">
+      <div class="mt-14 sm:mt-16 rule-t draw-rule grid grid-cols-2 lg:grid-cols-4">
         <div class="py-5 pr-4 rule-r rule-b lg:border-b-0">
           <div class="font-serif text-3xl sm:text-4xl leading-none mb-1.5">2026</div>
           <p class="font-mono text-[10px] tracking-[0.08em] uppercase" style="color: var(--ink-muted);">
@@ -420,7 +634,7 @@
          SECTION 1: PROJECT LEDGER
          ===================================================================== -->
     <section id="ledger" class="pb-16 sm:pb-24">
-      <div class="flex flex-wrap items-end justify-between gap-3 pb-4 rule-b">
+      <div class="flex flex-wrap items-end justify-between gap-3 pb-4 draw-rule">
         <div>
           <p class="font-mono text-[10px] tracking-[0.16em] uppercase mb-1" style="color: var(--accent);">
             Section 01
@@ -440,7 +654,7 @@
       </div>
 
       <!-- Column labels -->
-      <div class="hidden md:grid grid-cols-12 gap-4 py-3 rule-b font-mono text-[10px] tracking-[0.14em] uppercase" style="color: var(--ink-muted);">
+      <div class="hidden md:grid grid-cols-12 gap-4 py-3 draw-rule font-mono text-[10px] tracking-[0.14em] uppercase" style="color: var(--ink-muted);">
         <div class="col-span-1">No.</div>
         <div class="col-span-5">Project</div>
         <div class="col-span-3">Discipline</div>
@@ -455,7 +669,7 @@
          SECTION 2: DIAGNOSTICS ("HOW I BREAK & FIX IT")
          ===================================================================== -->
     <section id="diagnostics" class="pb-16 sm:pb-24">
-      <div class="pb-4 rule-b">
+      <div class="pb-4 draw-rule">
         <p class="font-mono text-[10px] tracking-[0.16em] uppercase mb-1" style="color: var(--accent);">
           Section 02
         </p>
@@ -464,9 +678,9 @@
         </h2>
       </div>
 
-      <div class="rule-b">
+      <div class="draw-rule">
         <!-- D-01 -->
-        <article class="py-7 grid grid-cols-1 md:grid-cols-12 gap-4 rule-b">
+        <article class="reveal-row py-7 grid grid-cols-1 md:grid-cols-12 gap-4 draw-rule">
           <div class="md:col-span-2 font-mono text-xs tracking-[0.1em]" style="color: var(--accent);">
             D-01
           </div>
@@ -481,7 +695,7 @@
         </article>
 
         <!-- D-02 -->
-        <article class="py-7 grid grid-cols-1 md:grid-cols-12 gap-4 rule-b">
+        <article class="reveal-row py-7 grid grid-cols-1 md:grid-cols-12 gap-4 draw-rule">
           <div class="md:col-span-2 font-mono text-xs tracking-[0.1em]" style="color: var(--accent);">
             D-02
           </div>
@@ -496,7 +710,7 @@
         </article>
 
         <!-- D-03 -->
-        <article class="py-7 grid grid-cols-1 md:grid-cols-12 gap-4">
+        <article class="reveal-row py-7 grid grid-cols-1 md:grid-cols-12 gap-4">
           <div class="md:col-span-2 font-mono text-xs tracking-[0.1em]" style="color: var(--accent);">
             D-03
           </div>
@@ -516,7 +730,7 @@
          SECTION 3: OPEN CLI & "SPOT THE BUG" MINI-CTF
          ===================================================================== -->
     <section id="security-lab" class="pb-20 sm:pb-24">
-      <div class="flex flex-wrap items-end justify-between gap-3 pb-4 rule-b">
+      <div class="flex flex-wrap items-end justify-between gap-3 pb-4 draw-rule">
         <div>
           <p class="font-mono text-[10px] tracking-[0.16em] uppercase mb-1" style="color: var(--accent);">
             Section 03 &mdash; Breaker Lab
@@ -549,7 +763,7 @@
               class="cli-scroll font-mono text-xs leading-relaxed h-48 overflow-y-auto space-y-1.5 mb-4 cursor-text"
               style="color: var(--ink-secondary);"
             >
-              <div>Archival shell online. Type <span style="color: var(--accent);">help</span> to inspect available commands.</div>
+              <div>Archival shell online. Type <span style="color: var(--accent);">help</span> to inspect available commands.<span class="cli-cursor" aria-hidden="true"></span></div>
             </div>
           </div>
 
@@ -1034,31 +1248,50 @@
     }
 
     function setMode(mode) {
-      currentMode = mode === 'breaker' ? 'breaker' : 'builder';
-      showAll = false;
-      showAllBtn.textContent = 'Show All Records';
-      document.body.setAttribute('data-mode', currentMode);
+      const next = mode === 'breaker' ? 'breaker' : 'builder';
+      const isInitial = !document.body.classList.contains('is-loaded');
+      const wipe = document.getElementById('mode-wipe');
 
-      try {
-        localStorage.setItem('faraj_portfolio_mode', currentMode);
-      } catch (e) {}
+      const applyMode = () => {
+        currentMode = next;
+        showAll = false;
+        showAllBtn.textContent = 'Show All Records';
+        document.body.setAttribute('data-mode', currentMode);
 
-      const isBuilder = currentMode === 'builder';
-      tabBuilder.setAttribute('aria-selected', String(isBuilder));
-      tabBreaker.setAttribute('aria-selected', String(!isBuilder));
-      tabBuilder.style.color = isBuilder ? 'var(--ink)' : 'var(--ink-muted)';
-      tabBreaker.style.color = !isBuilder ? 'var(--ink)' : 'var(--ink-muted)';
+        try {
+          localStorage.setItem('faraj_portfolio_mode', currentMode);
+        } catch (e) {}
 
-      ledgerHeading.textContent = isBuilder
-        ? 'Project Ledger — Builder Mode'
-        : 'Project Ledger — Breaker Mode';
+        const isBuilder = currentMode === 'builder';
+        tabBuilder.setAttribute('aria-selected', String(isBuilder));
+        tabBreaker.setAttribute('aria-selected', String(!isBuilder));
+        tabBuilder.style.color = isBuilder ? 'var(--ink)' : 'var(--ink-muted)';
+        tabBreaker.style.color = !isBuilder ? 'var(--ink)' : 'var(--ink-muted)';
 
-      document.getElementById('hero-kicker').textContent = isBuilder
-        ? 'Archival Dossier / 2026 Builder Edition'
-        : 'Archival Dossier / 2026 Breaker Edition';
+        ledgerHeading.textContent = isBuilder
+          ? 'Project Ledger — Builder Mode'
+          : 'Project Ledger — Breaker Mode';
 
-      requestAnimationFrame(positionUnderline);
-      renderLedger();
+        document.getElementById('hero-kicker').textContent = isBuilder
+          ? 'Archival Dossier / 2026 Builder Edition'
+          : 'Archival Dossier / 2026 Breaker Edition';
+
+        requestAnimationFrame(positionUnderline);
+        renderLedger();
+      };
+
+      if (isInitial || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        applyMode();
+        return;
+      }
+
+      document.body.classList.add('mode-switching');
+      if (wipe) wipe.classList.add('active');
+      setTimeout(() => {
+        applyMode();
+        document.body.classList.remove('mode-switching');
+        if (wipe) wipe.classList.remove('active');
+      }, 170);
     }
 
     function toggleShowAll() {
@@ -1082,10 +1315,11 @@
       const items = showAll ? PROJECTS : PROJECTS.filter((p) => p.mode === currentMode);
       container.innerHTML = '';
 
-      items.forEach((item) => {
+      items.forEach((item, idx) => {
         const key = `${item.mode}-${item.id}`;
         const row = document.createElement('div');
-        row.className = 'rule-b';
+        row.className = 'draw-rule reveal-row';
+        row.style.transitionDelay = `${idx * 45}ms`;
         row.innerHTML = `
           <button
             type="button"
@@ -1142,6 +1376,8 @@
         `;
         container.appendChild(row);
       });
+
+      observeAnimatedElements();
     }
 
     function toggleRow(key, btn) {
@@ -1468,13 +1704,54 @@
       }
     });
 
+    // =========================================================================
+    // SCROLL PROGRESS HAIRLINE & INTERSECTION OBSERVER
+    // =========================================================================
+    const readingProgress = document.getElementById('reading-progress');
+    function updateReadingProgress() {
+      if (!readingProgress) return;
+      const scrollTop = window.scrollY || document.documentElement.scrollTop;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? Math.min(Math.max(scrollTop / docHeight, 0), 1) : 0;
+      readingProgress.style.transform = `scaleX(${progress})`;
+    }
+    window.addEventListener('scroll', updateReadingProgress, { passive: true });
+    window.addEventListener('resize', updateReadingProgress, { passive: true });
+
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in-view');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -32px 0px' }
+    );
+
+    function observeAnimatedElements() {
+      document.querySelectorAll('.draw-rule, .reveal-row').forEach((el) => {
+        if (!el.classList.contains('in-view')) {
+          revealObserver.observe(el);
+        }
+      });
+    }
+
     let initialMode = 'builder';
     try {
       const saved = localStorage.getItem('faraj_portfolio_mode');
       if (saved === 'breaker' || saved === 'builder') initialMode = saved;
     } catch (e) {}
 
-    window.addEventListener('load', () => setMode(initialMode));
+    window.addEventListener('load', () => {
+      setMode(initialMode);
+      requestAnimationFrame(() => {
+        document.body.classList.add('is-loaded');
+        observeAnimatedElements();
+        updateReadingProgress();
+      });
+    });
     window.addEventListener('resize', positionUnderline);
     setMode(initialMode);
   </script>
