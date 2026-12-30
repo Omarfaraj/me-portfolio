@@ -1,0 +1,1680 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Faraj Omar Okech — Builder &amp; Breaker</title>
+  <meta
+    name="description"
+    content="Portfolio of Faraj Omar Okech — Full-Stack Engineer & Offensive Security Practitioner based in Kenya. I build things, break things, and occasionally fix the things I broke."
+  />
+
+  <!-- Inline SVG Favicon -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f172a'/%3E%3Cpath d='M18 22l12 10-12 10M34 42h12' stroke='%2322c55e' stroke-width='5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E"
+  />
+
+  <!-- Google Fonts: Space Grotesk, Inter, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Space Grotesk', 'Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* =====================================================================
+       THEME VARIABLES: BUILDER MODE (Crisp Editorial Light)
+       ===================================================================== */
+    :root {
+      --bg: #f8fafc;
+      --bg-elevated: #ffffff;
+      --surface: rgba(255, 255, 255, 0.9);
+      --surface-solid: #ffffff;
+      --surface-subtle: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #94a3b8;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --accent: #059669;         /* emerald-600 */
+      --accent-2: #2563eb;       /* blue-600 */
+      --accent-soft: rgba(5, 150, 105, 0.08);
+      --accent-border: rgba(5, 150, 105, 0.28);
+      --spotlight: rgba(37, 99, 235, 0.085);
+      --glow-1: rgba(16, 185, 129, 0.14);
+      --glow-2: rgba(37, 99, 235, 0.11);
+      --grid-line: rgba(15, 23, 42, 0.045);
+      --header-bg: rgba(248, 250, 252, 0.82);
+      --btn-primary-bg: #0f172a;
+      --btn-primary-text: #f8fafc;
+      --pill-bg: #0f172a;
+      --pill-border: #0f172a;
+      --pill-text-active: #ffffff;
+      --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 10px 28px -16px rgba(15, 23, 42, 0.1);
+      --shadow-card-hover: 0 18px 40px -16px rgba(15, 23, 42, 0.16);
+      --selection-bg: rgba(5, 150, 105, 0.18);
+      --selection-text: #064e3b;
+    }
+
+    /* =====================================================================
+       THEME VARIABLES: BREAKER MODE (Obsidian Terminal Dark)
+       ===================================================================== */
+    body[data-mode="breaker"] {
+      --bg: #060807;
+      --bg-elevated: #0c110e;
+      --surface: rgba(11, 16, 13, 0.9);
+      --surface-solid: #0b100d;
+      --surface-subtle: #111914;
+      --border: #1d2b21;
+      --border-strong: rgba(245, 158, 11, 0.65);
+      --text-primary: #f1f5f9;
+      --text-secondary: #9fb0a2;
+      --text-muted: #657568;
+      --accent: #22c55e;         /* terminal green */
+      --accent-2: #f59e0b;       /* amber */
+      --accent-soft: rgba(34, 197, 94, 0.1);
+      --accent-border: rgba(34, 197, 94, 0.34);
+      --spotlight: rgba(34, 197, 94, 0.14);
+      --glow-1: rgba(34, 197, 94, 0.14);
+      --glow-2: rgba(245, 158, 11, 0.09);
+      --grid-line: rgba(34, 197, 94, 0.055);
+      --header-bg: rgba(6, 8, 7, 0.84);
+      --btn-primary-bg: #22c55e;
+      --btn-primary-text: #041108;
+      --pill-bg: rgba(245, 158, 11, 0.18);
+      --pill-border: rgba(245, 158, 11, 0.55);
+      --pill-text-active: #fbbf24;
+      --shadow-card: 0 0 0 1px rgba(34, 197, 94, 0.06), 0 12px 30px -18px rgba(0, 0, 0, 0.65);
+      --shadow-card-hover: 0 0 0 1px rgba(245, 158, 11, 0.4), 0 20px 44px -16px rgba(34, 197, 94, 0.22);
+      --selection-bg: rgba(34, 197, 94, 0.28);
+      --selection-text: #dcfce7;
+    }
+
+    ::selection {
+      background: var(--selection-bg);
+      color: var(--selection-text);
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text-primary);
+      font-family: 'Inter', system-ui, sans-serif;
+      transition: background-color 0.35s ease, color 0.35s ease;
+      overflow-x: hidden;
+    }
+
+    /* Ambient top-of-page glow */
+    .ambient-glow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(640px 380px at 14% 6%, var(--glow-1), transparent 70%),
+        radial-gradient(560px 340px at 88% 12%, var(--glow-2), transparent 72%);
+      transition: background 0.4s ease;
+    }
+
+    /* Subtle grid background with soft bottom fade */
+    .bg-grid {
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+
+    /* Top scroll progress bar */
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 0%;
+      z-index: 40;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      transition: width 0.08s linear;
+    }
+
+    /* Scanline overlay (Breaker Mode only) */
+    .scanlines {
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      z-index: 35;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      background: repeating-linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.22) 0px,
+        rgba(0, 0, 0, 0.22) 1px,
+        transparent 1px,
+        transparent 3px
+      );
+    }
+    body[data-mode="breaker"] .scanlines {
+      opacity: 0.38;
+    }
+
+    /* Monospace headings shift in Breaker Mode */
+    body[data-mode="breaker"] .adaptive-heading {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      letter-spacing: -0.03em;
+    }
+
+    /* Tactile Bento Card with cursor-tracking spotlight */
+    .bento-card {
+      position: relative;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+      backdrop-filter: blur(8px);
+      transition:
+        transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.25s ease,
+        box-shadow 0.25s ease,
+        background-color 0.35s ease;
+      transform-style: preserve-3d;
+    }
+    .bento-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      background: radial-gradient(
+        420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        var(--spotlight),
+        transparent 46%
+      );
+      z-index: 0;
+    }
+    .bento-card:hover::before {
+      opacity: 1;
+    }
+    .bento-card:hover {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-card-hover);
+    }
+    .bento-card > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Mode panels with smooth reveal */
+    @keyframes panelIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .mode-panel.hidden-panel {
+      display: none;
+    }
+    .mode-panel.active-panel {
+      display: grid;
+      animation: panelIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Animated Pill Toggle */
+    .toggle-indicator {
+      transition:
+        transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+        width 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+        background-color 0.3s ease,
+        border-color 0.3s ease;
+      background-color: var(--pill-bg);
+      border: 1px solid var(--pill-border);
+    }
+
+    /* Infinite metrics ticker */
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .marquee-wrap {
+      mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+      -webkit-mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 32s linear infinite;
+    }
+    .marquee-track:hover {
+      animation-play-state: paused;
+    }
+
+    /* Status pulse */
+    @keyframes softPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.92); }
+    }
+    .pulse-dot {
+      animation: softPulse 2s ease-in-out infinite;
+    }
+
+    /* Subtle hero fade-up on initial load */
+    @keyframes riseIn {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .rise-in {
+      animation: riseIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .rise-in-delay-1 { animation-delay: 0.08s; }
+    .rise-in-delay-2 { animation-delay: 0.16s; }
+
+    /* Slide-over drawer animation */
+    #drawer-overlay {
+      transition: opacity 0.25s ease;
+    }
+    #drawer-panel {
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #drawer-overlay.closed {
+      pointer-events: none;
+      opacity: 0;
+    }
+    #drawer-overlay.closed #drawer-panel {
+      transform: translateX(100%);
+    }
+    #drawer-overlay.open {
+      pointer-events: auto;
+      opacity: 1;
+    }
+    #drawer-overlay.open #drawer-panel {
+      transform: translateX(0);
+    }
+
+    /* Modal animation */
+    #pitch-modal.closed {
+      display: none;
+    }
+    #pitch-modal.open {
+      display: flex;
+      animation: panelIn 0.22s ease forwards;
+    }
+
+    /* Toast */
+    #toast {
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+    #toast.hidden-toast {
+      opacity: 0;
+      transform: translateY(16px);
+      pointer-events: none;
+    }
+    #toast.show-toast {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Terminal scrollbar */
+    .term-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .term-scroll::-webkit-scrollbar-thumb {
+      background: #1f3324;
+      border-radius: 9999px;
+    }
+
+    /* Mode-specific visibility helpers */
+    body[data-mode="builder"] .only-breaker { display: none; }
+    body[data-mode="breaker"] .only-builder { display: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .marquee-track,
+      .pulse-dot,
+      .rise-in,
+      .mode-panel.active-panel {
+        animation: none !important;
+      }
+      * {
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body data-mode="builder" class="bg-grid min-h-screen flex flex-col antialiased relative">
+  <!-- Ambient radial glow -->
+  <div class="ambient-glow" aria-hidden="true"></div>
+
+  <!-- Breaker Mode scanlines -->
+  <div class="scanlines" aria-hidden="true"></div>
+
+  <!-- Scroll progress bar -->
+  <div id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Sticky Top Navigation -->
+  <header
+    class="sticky top-0 z-30 border-b backdrop-blur-md transition-colors duration-300"
+    style="background: var(--header-bg); border-color: var(--border);"
+  >
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Brand -->
+      <a href="#top" class="font-mono text-sm sm:text-base font-semibold tracking-tight flex items-center gap-2 shrink-0 group">
+        <span class="w-2 h-2 rounded-full pulse-dot" style="background: var(--accent);"></span>
+        <span>faraj.okech</span>
+      </a>
+
+      <!-- Center Pill Toggle -->
+      <div
+        role="tablist"
+        aria-label="Portfolio Mode"
+        class="relative flex items-center p-1 rounded-full border shrink-0"
+        style="background: var(--surface-subtle); border-color: var(--border);"
+      >
+        <div id="toggle-indicator" class="toggle-indicator absolute top-1 bottom-1 left-1 rounded-full pointer-events-none"></div>
+        <button
+          id="btn-builder"
+          role="tab"
+          aria-selected="true"
+          onclick="setMode('builder')"
+          class="relative z-10 px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-colors duration-200 cursor-pointer flex items-center gap-1.5 whitespace-nowrap"
+        >
+          <span class="hidden sm:inline-block w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+          <span>Builder</span>
+        </button>
+        <button
+          id="btn-breaker"
+          role="tab"
+          aria-selected="false"
+          onclick="setMode('breaker')"
+          class="relative z-10 px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-colors duration-200 cursor-pointer flex items-center gap-1.5 whitespace-nowrap"
+        >
+          <span class="hidden sm:inline-block w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+          <span>Breaker</span>
+        </button>
+      </div>
+
+      <!-- Right: Live EAT Clock + CTA -->
+      <div class="flex items-center gap-3 shrink-0">
+        <span
+          class="hidden lg:inline-flex items-center gap-1.5 font-mono text-xs tabular-nums"
+          style="color: var(--text-muted);"
+          title="Press M to toggle mode"
+        >
+          <span>KE</span>
+          <span aria-hidden="true">·</span>
+          <span id="live-clock">--:-- EAT</span>
+        </span>
+        <button
+          onclick="openPitchModal()"
+          class="hidden sm:inline-flex items-center px-3.5 py-1.5 rounded-lg text-xs font-semibold transition hover:opacity-90 active:scale-[0.98] cursor-pointer"
+          style="background: var(--btn-primary-bg); color: var(--btn-primary-text);"
+        >
+          Pitch Your Delusion
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main id="top" class="relative z-10 flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 pt-10 sm:pt-14 pb-20">
+    <!-- Hero Section (2-column balanced layout on desktop) -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center mb-12 sm:mb-14">
+      <!-- Left: Copy -->
+      <div class="lg:col-span-7 rise-in">
+        <div
+          class="inline-flex items-center gap-2 px-3 py-1 rounded-full border text-xs font-mono mb-6 transition-colors duration-300"
+          style="background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent);"
+        >
+          <span class="w-1.5 h-1.5 rounded-full pulse-dot" style="background: var(--accent);"></span>
+          <span id="status-badge-text">Available for 2027 Builds &amp; Audits</span>
+        </div>
+
+        <p class="font-mono text-xs sm:text-[13px] uppercase tracking-widest mb-3" style="color: var(--text-muted);">
+          Faraj Omar Okech · Full-Stack &amp; Offensive Security
+        </p>
+
+        <h1 class="adaptive-heading font-display text-4xl sm:text-5xl xl:text-[56px] font-bold tracking-tight leading-[1.06] mb-5">
+          I build things, break things, and occasionally fix the things I broke.
+        </h1>
+
+        <p class="text-base sm:text-lg leading-relaxed max-w-xl mb-8" style="color: var(--text-secondary);">
+          You dream it, hallucinate the roadmap, and ignore the edge cases. I build it, harden it, and make sure it doesn't crash on launch day.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <a
+            href="#work"
+            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold transition hover:opacity-90 active:scale-[0.98]"
+            style="background: var(--btn-primary-bg); color: var(--btn-primary-text);"
+          >
+            <span>Explore the Chaos</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </a>
+          <button
+            onclick="openPitchModal()"
+            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-medium border transition hover:opacity-90 active:scale-[0.98] cursor-pointer"
+            style="background: var(--surface-solid); border-color: var(--border); color: var(--text-primary);"
+          >
+            <span class="font-mono text-xs" style="color: var(--accent);">$</span>
+            <span>Pitch Your Delusion</span>
+          </button>
+          <a
+            id="hero-cv-link"
+            href="./Faraj_Omar_CV.pdf"
+            target="_blank"
+            rel="noreferrer"
+            class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-sm font-medium border transition hover:opacity-90 active:scale-[0.98]"
+            style="background: var(--surface-subtle); border-color: var(--border); color: var(--text-primary);"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3M5 20h14a2 2 0 002-2V8.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0014.586 2H5a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+            </svg>
+            <span>CV</span>
+          </a>
+          <button
+            onclick="toggleMode()"
+            class="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl text-xs font-mono transition hover:opacity-80 cursor-pointer"
+            style="color: var(--text-muted);"
+            title="Switch between Builder and Breaker mode"
+          >
+            <span class="px-1.5 py-0.5 rounded border text-[10px]" style="border-color: var(--border); background: var(--surface-subtle);">M</span>
+            <span id="mode-shortcut-label">Switch to Breaker</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Right: Mode-Aware Telemetry / Focus Card -->
+      <aside class="lg:col-span-5 rise-in rise-in-delay-1">
+        <div
+          class="bento-card rounded-2xl p-5 sm:p-6"
+          aria-label="Live profile telemetry"
+        >
+          <div class="flex items-center justify-between pb-4 mb-4 border-b" style="border-color: var(--border);">
+            <div class="flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full" style="background: var(--accent);"></span>
+              <span class="font-mono text-xs font-semibold uppercase tracking-wider" id="hero-card-label">
+                status.json · builder
+              </span>
+            </div>
+            <span class="font-mono text-[11px] tabular-nums" style="color: var(--text-muted);">
+              Nairobi, KE
+            </span>
+          </div>
+
+          <!-- Builder Mode Snapshot -->
+          <div class="only-builder space-y-4">
+            <div class="grid grid-cols-2 gap-3">
+              <div class="p-3.5 rounded-xl border" style="background: var(--surface-subtle); border-color: var(--border);">
+                <p class="font-mono text-[11px] mb-1" style="color: var(--text-muted);">SHIPPED</p>
+                <p class="font-display text-2xl font-bold tracking-tight">4+ Apps</p>
+                <p class="text-[11px] mt-0.5" style="color: var(--text-secondary);">Web, SaaS &amp; Play Store</p>
+              </div>
+              <div class="p-3.5 rounded-xl border" style="background: var(--surface-subtle); border-color: var(--border);">
+                <p class="font-mono text-[11px] mb-1" style="color: var(--text-muted);">CORE STACK</p>
+                <p class="font-display text-2xl font-bold tracking-tight">TS / Next</p>
+                <p class="text-[11px] mt-0.5" style="color: var(--text-secondary);">Postgres · Redis · Daraja</p>
+              </div>
+            </div>
+            <div class="p-3.5 rounded-xl border font-mono text-xs leading-relaxed" style="background: var(--surface-subtle); border-color: var(--border); color: var(--text-secondary);">
+              <div class="flex justify-between mb-1">
+                <span>current_focus</span>
+                <span style="color: var(--accent);">active</span>
+              </div>
+              <p class="font-sans text-xs sm:text-[13px]" style="color: var(--text-primary);">
+                Multi-tenant SaaS architectures, real-time logistics, and turning napkin sketches into production systems.
+              </p>
+            </div>
+            <div class="flex items-center justify-between text-[11px] font-mono pt-1" style="color: var(--text-muted);">
+              <span>uptime: caffeinated</span>
+              <span>reply_sla: &lt; 24h</span>
+            </div>
+          </div>
+
+          <!-- Breaker Mode Snapshot -->
+          <div class="only-breaker space-y-4">
+            <div class="grid grid-cols-2 gap-3">
+              <div class="p-3.5 rounded-xl border border-green-900/60 bg-black/40">
+                <p class="font-mono text-[11px] text-zinc-500 mb-1">SURFACE</p>
+                <p class="font-mono text-xl font-bold text-green-400">Web / API</p>
+                <p class="font-mono text-[11px] text-zinc-400 mt-0.5">OWASP · Logic Flaws</p>
+              </div>
+              <div class="p-3.5 rounded-xl border border-amber-900/60 bg-black/40">
+                <p class="font-mono text-[11px] text-zinc-500 mb-1">SYSTEMS</p>
+                <p class="font-mono text-xl font-bold text-amber-400">C++ / eBPF</p>
+                <p class="font-mono text-[11px] text-zinc-400 mt-0.5">DPI · Bloom · IPS</p>
+              </div>
+            </div>
+            <div class="p-3.5 rounded-xl border border-green-900/60 bg-black/50 font-mono text-xs leading-relaxed text-green-300/90 space-y-1">
+              <div><span class="text-zinc-500">$</span> probe --target reality</div>
+              <div><span class="text-amber-400">[!]</span> client_side_role_flag detected</div>
+              <div><span class="text-green-400">[+]</span> remediation ready before launch</div>
+            </div>
+            <div class="flex items-center justify-between text-[11px] font-mono pt-1" style="color: var(--text-muted);">
+              <span>mode: defensive_first</span>
+              <span>status: authorized_only</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Animated Metrics Ticker Strip -->
+    <section
+      class="marquee-wrap mb-14 sm:mb-16 rounded-2xl border overflow-hidden py-3 rise-in rise-in-delay-2"
+      style="background: var(--surface); border-color: var(--border);"
+      aria-label="Key metrics"
+    >
+      <div class="marquee-track font-mono text-xs sm:text-sm whitespace-nowrap" style="color: var(--text-secondary);">
+        <!-- Set 1 -->
+        <span class="px-5">Platforms Shipped: <strong style="color: var(--text-primary);">4+</strong></span>
+        <span style="color: var(--accent);">◆</span>
+        <span class="px-5">Coffee-to-Commit Ratio: <strong style="color: var(--text-primary);">Classified</strong></span>
+        <span style="color: var(--accent);">◆</span>
+        <span class="px-5">VAPT &amp; Crisis Exercises: <strong style="color: var(--text-primary);">Active</strong></span>
+        <span style="color: var(--accent);">◆</span>
+        <span class="px-5">Cloudflare DNS Fights Won: <strong style="color: var(--text-primary);">Eventually</strong></span>
+        <span style="color: var(--accent);">◆</span>
+        <span class="px-5">Production Rollbacks: <strong style="color: var(--text-primary);">Character Building</strong></span>
+        <span style="color: var(--accent);">◆</span>
+        <!-- Set 2 (seamless loop) -->
+        <span class="px-5">Platforms Shipped: <strong style="color: var(--text-primary);">4+</strong></span>
+        <span style="color: var(--accent);">◆</span>
+        <span class="px-5">Coffee-to-Commit Ratio: <strong style="color: var(--text-primary);">Classified</strong></span>
+        <span style="color: var(--accent);">◆</span>
+        <span class="px-5">VAPT &amp; Crisis Exercises: <strong style="color: var(--text-primary);">Active</strong></span>
+        <span style="color: var(--accent);">◆</span>
+        <span class="px-5">Cloudflare DNS Fights Won: <strong style="color: var(--text-primary);">Eventually</strong></span>
+        <span style="color: var(--accent);">◆</span>
+        <span class="px-5">Production Rollbacks: <strong style="color: var(--text-primary);">Character Building</strong></span>
+        <span style="color: var(--accent);">◆</span>
+      </div>
+    </section>
+
+    <!-- Bento Grid Section -->
+    <section id="work" class="scroll-mt-24 mb-16 sm:mb-20">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-4 mb-6 border-b" style="border-color: var(--border);">
+        <div>
+          <p id="section-eyebrow" class="font-mono text-xs uppercase tracking-widest mb-1" style="color: var(--text-muted);">
+            // 01. builder_mode
+          </p>
+          <h2 id="section-heading" class="adaptive-heading font-display text-2xl sm:text-3xl font-bold tracking-tight">
+            Shipped Platforms &amp; Client Builds
+          </h2>
+        </div>
+        <p class="font-mono text-xs" style="color: var(--text-muted);">
+          Click any card for architecture notes ↗
+        </p>
+      </div>
+
+      <!-- BUILDER MODE BENTO GRID -->
+      <div id="grid-builder" class="mode-panel active-panel grid-cols-1 md:grid-cols-12 gap-4">
+        <!-- 1. TransportBook (Large) -->
+        <article
+          onclick="openDrawer('transportbook')"
+          role="button"
+          tabindex="0"
+          onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openDrawer('transportbook');}"
+          class="bento-card md:col-span-7 rounded-2xl p-6 sm:p-7 flex flex-col justify-between min-h-[280px] cursor-pointer group focus:outline-none focus:ring-2 focus:ring-emerald-500/50"
+        >
+          <div>
+            <div class="flex items-start justify-between gap-3 mb-4">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="font-mono text-[10px] px-1.5 py-0.5 rounded border" style="background: var(--surface-subtle); border-color: var(--border); color: var(--text-muted);">01</span>
+                  <span class="font-mono text-[11px] uppercase tracking-wider font-semibold" style="color: var(--accent);">
+                    Flagship · Logistics Platform
+                  </span>
+                </div>
+                <h3 class="font-display text-2xl sm:text-[26px] font-bold tracking-tight mt-2 group-hover:underline decoration-2 underline-offset-4">
+                  TransportBook
+                </h3>
+              </div>
+              <span class="font-mono text-xs px-2.5 py-1 rounded-md border shrink-0 flex items-center gap-1" style="background: var(--surface-subtle); border-color: var(--border); color: var(--text-secondary);">
+                Play Console
+                <svg class="w-3 h-3 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10"/>
+                </svg>
+              </span>
+            </div>
+            <p class="text-sm sm:text-base leading-relaxed mb-3" style="color: var(--text-secondary);">
+              Multi-role logistics &amp; parcel booking platform with live inter-county route tracking, driver dispatch, and booking management.
+            </p>
+            <p class="font-mono text-xs italic" style="color: var(--accent);">
+              "Because spreadsheets shouldn't be tracking inter-county parcels."
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2 mt-6 pt-4 border-t" style="border-color: var(--border);">
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md border" style="background: var(--surface-subtle); border-color: var(--border);">Node.js</span>
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md border" style="background: var(--surface-subtle); border-color: var(--border);">Prisma</span>
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md border" style="background: var(--surface-subtle); border-color: var(--border);">PostgreSQL</span>
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md border" style="background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent);">Google Play</span>
+          </div>
+        </article>
+
+        <!-- 2. SchoolFlow (Medium) -->
+        <article
+          onclick="openDrawer('schoolflow')"
+          role="button"
+          tabindex="0"
+          onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openDrawer('schoolflow');}"
+          class="bento-card md:col-span-5 rounded-2xl p-6 sm:p-7 flex flex-col justify-between min-h-[280px] cursor-pointer group focus:outline-none focus:ring-2 focus:ring-blue-500/50"
+        >
+          <div>
+            <div class="flex items-start justify-between gap-2 mb-4">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="font-mono text-[10px] px-1.5 py-0.5 rounded border" style="background: var(--surface-subtle); border-color: var(--border); color: var(--text-muted);">02</span>
+                  <span class="font-mono text-[11px] uppercase tracking-wider font-semibold" style="color: var(--accent-2);">
+                    Multi-Tenant SaaS
+                  </span>
+                </div>
+                <h3 class="font-display text-2xl font-bold tracking-tight mt-2 group-hover:underline decoration-2 underline-offset-4">
+                  SchoolFlow
+                </h3>
+              </div>
+              <span class="font-mono text-[11px] px-2 py-0.5 rounded border shrink-0" style="background: rgba(37, 99, 235, 0.08); border-color: rgba(37, 99, 235, 0.28); color: var(--accent-2);">
+                Pilot Ready
+              </span>
+            </div>
+            <p class="text-sm leading-relaxed" style="color: var(--text-secondary);">
+              Multi-tenant school management SaaS with Redis/BullMQ queues, WhatsApp webhooks, and M-Pesa Daraja billing automation.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2 mt-6 pt-4 border-t" style="border-color: var(--border);">
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md border" style="background: var(--surface-subtle); border-color: var(--border);">Next.js 15.5</span>
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md border" style="background: var(--surface-subtle); border-color: var(--border);">React 19</span>
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md border" style="background: var(--surface-subtle); border-color: var(--border);">Redis/BullMQ</span>
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md border" style="background: var(--surface-subtle); border-color: var(--border);">Daraja</span>
+          </div>
+        </article>
+
+        <!-- 3. Babiito Bakes & Cakes (Medium) -->
+        <article
+          onclick="openDrawer('babiito')"
+          role="button"
+          tabindex="0"
+          onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openDrawer('babiito');}"
+          class="bento-card md:col-span-5 rounded-2xl p-6 sm:p-7 flex flex-col justify-between min-h-[250px] cursor-pointer group focus:outline-none focus:ring-2 focus:ring-emerald-500/50"
+        >
+          <div>
+            <div class="flex items-start justify-between gap-2 mb-4">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="font-mono text-[10px] px-1.5 py-0.5 rounded border" style="background: var(--surface-subtle); border-color: var(--border); color: var(--text-muted);">03</span>
+                  <span class="font-mono text-[11px] uppercase tracking-wider font-semibold" style="color: var(--accent);">
+                    Client Work
+                  </span>
+                </div>
+                <h3 class="font-display text-xl font-bold tracking-tight mt-2 group-hover:underline decoration-2 underline-offset-4">
+                  Babiito Bakes &amp; Cakes
+                </h3>
+              </div>
+              <span class="font-mono text-xs shrink-0" style="color: var(--text-muted);">babiito.co.ke</span>
+            </div>
+            <p class="text-sm leading-relaxed" style="color: var(--text-secondary);">
+              Next.js &amp; Supabase bakery CRM with realtime order tracking, push subscriptions, and branded receipt sequences.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2 mt-6 pt-4 border-t" style="border-color: var(--border);">
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md border" style="background: var(--surface-subtle); border-color: var(--border);">Next.js</span>
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md border" style="background: var(--surface-subtle); border-color: var(--border);">Supabase</span>
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md border" style="background: var(--surface-subtle); border-color: var(--border);">Push API</span>
+          </div>
+        </article>
+
+        <!-- 4. The "Why Not?" Lab (Wide) -->
+        <article
+          onclick="openDrawer('whynot')"
+          role="button"
+          tabindex="0"
+          onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openDrawer('whynot');}"
+          class="bento-card md:col-span-7 rounded-2xl p-6 sm:p-7 flex flex-col justify-between min-h-[250px] cursor-pointer group focus:outline-none focus:ring-2 focus:ring-emerald-500/50"
+        >
+          <div class="flex items-start justify-between gap-3 mb-5">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="font-mono text-[10px] px-1.5 py-0.5 rounded border" style="background: var(--surface-subtle); border-color: var(--border); color: var(--text-muted);">04</span>
+                <span class="font-mono text-[11px] uppercase tracking-wider font-semibold" style="color: var(--text-muted);">
+                  R&amp;D / Side Quests
+                </span>
+              </div>
+              <h3 class="font-display text-xl font-bold tracking-tight mt-2 group-hover:underline decoration-2 underline-offset-4">
+                The "Why Not?" Lab
+              </h3>
+            </div>
+            <span class="font-mono text-xs shrink-0" style="color: var(--text-muted);">Open notes ↗</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="p-3.5 rounded-xl border transition-colors" style="background: var(--surface-subtle); border-color: var(--border);">
+              <p class="font-mono text-xs font-semibold mb-1">anime-maker</p>
+              <p class="text-xs leading-relaxed" style="color: var(--text-secondary);">Python CLI turning scripts into Blender 3D scenes.</p>
+            </div>
+            <div class="p-3.5 rounded-xl border transition-colors" style="background: var(--surface-subtle); border-color: var(--border);">
+              <p class="font-mono text-xs font-semibold mb-1">dle-lab</p>
+              <p class="text-xs leading-relaxed" style="color: var(--text-secondary);">Automated 4h BTCUSDT trading bot on Railway.</p>
+            </div>
+            <div class="p-3.5 rounded-xl border transition-colors" style="background: var(--surface-subtle); border-color: var(--border);">
+              <p class="font-mono text-xs font-semibold mb-1">NFCCW</p>
+              <p class="text-xs leading-relaxed" style="color: var(--text-secondary);">Network flow &amp; congestion control workbench.</p>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- BREAKER MODE BENTO GRID -->
+      <div id="grid-breaker" class="mode-panel hidden-panel grid-cols-1 md:grid-cols-12 gap-4">
+        <!-- 1. Algorithmic DPI & IDS (Large) -->
+        <article
+          onclick="openDrawer('dpi')"
+          role="button"
+          tabindex="0"
+          onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openDrawer('dpi');}"
+          class="bento-card md:col-span-7 rounded-2xl p-6 sm:p-7 flex flex-col justify-between min-h-[270px] cursor-pointer group focus:outline-none focus:ring-2 focus:ring-amber-500/50"
+        >
+          <div>
+            <div class="flex items-start justify-between gap-3 mb-4">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="font-mono text-[10px] px-1.5 py-0.5 rounded border border-green-900 bg-black/50 text-green-500">01</span>
+                  <span class="font-mono text-[11px] uppercase tracking-wider text-amber-400">
+                    Flagship Systems &amp; Security
+                  </span>
+                </div>
+                <h3 class="font-mono text-xl sm:text-2xl font-bold tracking-tight mt-2 group-hover:underline decoration-amber-400 underline-offset-4">
+                  Algorithmic DPI &amp; IDS
+                </h3>
+              </div>
+              <span class="font-mono text-[11px] px-2.5 py-1 rounded border border-green-500/35 bg-green-500/10 text-green-400 shrink-0">
+                C++17
+              </span>
+            </div>
+            <p class="text-sm sm:text-base leading-relaxed" style="color: var(--text-secondary);">
+              Zero-copy fastpath DPI scanner, Bloom filter, active defense IPS, and eBPF/inotify roots engineered for low-latency inspection.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2 mt-6 pt-4 border-t" style="border-color: var(--border);">
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded border border-green-500/30 bg-black/50 text-green-300">C++17</span>
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded border border-green-500/30 bg-black/50 text-green-300">eBPF</span>
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded border border-amber-500/30 bg-black/50 text-amber-300">Bloom Filter</span>
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded border border-zinc-800 bg-black/50 text-zinc-300">Active IPS</span>
+          </div>
+        </article>
+
+        <!-- 2. Kenyatta University VAPT (Medium) -->
+        <article
+          onclick="openDrawer('ku-vapt')"
+          role="button"
+          tabindex="0"
+          onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openDrawer('ku-vapt');}"
+          class="bento-card md:col-span-5 rounded-2xl p-6 sm:p-7 flex flex-col justify-between min-h-[270px] cursor-pointer group focus:outline-none focus:ring-2 focus:ring-red-500/50"
+        >
+          <div>
+            <div class="flex items-start justify-between gap-2 mb-4">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="font-mono text-[10px] px-1.5 py-0.5 rounded border border-red-900/60 bg-black/50 text-red-400">02</span>
+                  <span class="font-mono text-[11px] uppercase tracking-wider text-red-400">
+                    Offensive Assessment
+                  </span>
+                </div>
+                <h3 class="font-mono text-xl font-bold tracking-tight mt-2 group-hover:underline decoration-red-400 underline-offset-4">
+                  Kenyatta University VAPT
+                </h3>
+              </div>
+              <span class="font-mono text-[11px] px-2 py-0.5 rounded border border-red-500/35 bg-red-500/10 text-red-400 shrink-0">
+                Red Team
+              </span>
+            </div>
+            <p class="text-sm leading-relaxed" style="color: var(--text-secondary);">
+              Vulnerability assessment and penetration testing project focused on hardening web and API surfaces with actionable remediation.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2 mt-6 pt-4 border-t" style="border-color: var(--border);">
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded border border-zinc-800 bg-black/50 text-zinc-300">VAPT</span>
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded border border-red-500/25 bg-black/50 text-red-300">OWASP</span>
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded border border-zinc-800 bg-black/50 text-zinc-300">API Hardening</span>
+          </div>
+        </article>
+
+        <!-- 3. IGF 2026 & ODPC Compliance (Medium) -->
+        <article
+          onclick="openDrawer('igf-odpc')"
+          role="button"
+          tabindex="0"
+          onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openDrawer('igf-odpc');}"
+          class="bento-card md:col-span-5 rounded-2xl p-6 sm:p-7 flex flex-col justify-between min-h-[270px] cursor-pointer group focus:outline-none focus:ring-2 focus:ring-amber-500/50"
+        >
+          <div>
+            <div class="flex items-center gap-2 mb-1">
+              <span class="font-mono text-[10px] px-1.5 py-0.5 rounded border border-amber-900/60 bg-black/50 text-amber-400">03</span>
+              <span class="font-mono text-[11px] uppercase tracking-wider text-amber-400">
+                Governance &amp; Crisis Ops
+              </span>
+            </div>
+            <h3 class="font-mono text-xl font-bold tracking-tight mt-2 mb-3 group-hover:underline decoration-amber-400 underline-offset-4">
+              IGF 2026 &amp; ODPC Compliance
+            </h3>
+            <p class="text-sm leading-relaxed" style="color: var(--text-secondary);">
+              Nairobi Youth Cybersecurity Training crisis exercise at KICC and practical ODPC data protection compliance work.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2 mt-6 pt-4 border-t" style="border-color: var(--border);">
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded border border-amber-500/30 bg-black/50 text-amber-300">KICC Crisis Sim</span>
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded border border-zinc-800 bg-black/50 text-zinc-300">ODPC</span>
+          </div>
+        </article>
+
+        <!-- 4. LIVE INTERACTIVE MINI-TERMINAL (Wide) -->
+        <div class="bento-card md:col-span-7 rounded-2xl overflow-hidden flex flex-col min-h-[270px] border border-green-900/60 bg-[#050806]">
+          <div class="flex items-center justify-between px-4 py-2.5 border-b border-green-900/50 bg-[#0a100b]">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-red-500/80"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-amber-400/80"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-green-500/80"></span>
+              <span class="font-mono text-[11px] text-green-400/90 ml-2">faraj@okech: ~ (interactive)</span>
+            </div>
+            <span class="font-mono text-[10px] text-zinc-500">↑/↓ history</span>
+          </div>
+
+          <div
+            id="terminal-output"
+            onclick="document.getElementById('terminal-input').focus()"
+            class="term-scroll flex-1 p-4 font-mono text-xs sm:text-[13px] leading-relaxed text-green-300/95 overflow-y-auto max-h-[200px] space-y-1.5 cursor-text"
+          >
+            <div class="text-zinc-500">Welcome to FarajOS v2026.12. Type <span class="text-amber-300">help</span> or tap a command below.</div>
+          </div>
+
+          <!-- Quick command chips (great on mobile!) -->
+          <div class="flex flex-wrap gap-1.5 px-4 pb-2.5 bg-[#050806]">
+            <button type="button" onclick="runQuickCmd('whoami')" class="font-mono text-[10px] px-2 py-0.5 rounded border border-green-900/70 text-green-400/90 hover:border-amber-400/60 hover:text-amber-300 transition cursor-pointer">whoami</button>
+            <button type="button" onclick="runQuickCmd('stack')" class="font-mono text-[10px] px-2 py-0.5 rounded border border-green-900/70 text-green-400/90 hover:border-amber-400/60 hover:text-amber-300 transition cursor-pointer">stack</button>
+            <button type="button" onclick="runQuickCmd('vapt')" class="font-mono text-[10px] px-2 py-0.5 rounded border border-green-900/70 text-green-400/90 hover:border-amber-400/60 hover:text-amber-300 transition cursor-pointer">vapt</button>
+            <button type="button" onclick="runQuickCmd('ls')" class="font-mono text-[10px] px-2 py-0.5 rounded border border-green-900/70 text-green-400/90 hover:border-amber-400/60 hover:text-amber-300 transition cursor-pointer">ls</button>
+            <button type="button" onclick="runQuickCmd('sudo hire')" class="font-mono text-[10px] px-2 py-0.5 rounded border border-amber-500/40 text-amber-300 hover:bg-amber-500/10 transition cursor-pointer">sudo hire</button>
+          </div>
+
+          <form
+            onsubmit="handleTerminalSubmit(event)"
+            class="flex items-center gap-2 px-4 py-2.5 border-t border-green-900/50 bg-[#080d09]"
+          >
+            <span class="font-mono text-xs text-green-400 shrink-0">guest@faraj:~$</span>
+            <input
+              id="terminal-input"
+              type="text"
+              autocomplete="off"
+              spellcheck="false"
+              placeholder="help | whoami | stack | cat flag.txt | clear"
+              class="w-full bg-transparent outline-none font-mono text-xs sm:text-[13px] text-green-100 placeholder:text-zinc-600"
+            />
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dual-Track Capabilities Strip -->
+    <section class="mb-16 sm:mb-20">
+      <div class="flex items-end justify-between gap-2 pb-4 mb-6 border-b" style="border-color: var(--border);">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-widest mb-1" style="color: var(--text-muted);">
+            // 02. capabilities
+          </p>
+          <h2 class="adaptive-heading font-display text-2xl sm:text-3xl font-bold tracking-tight">
+            Two Sides of the Same Keyboard
+          </h2>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bento-card rounded-2xl p-6">
+          <div class="flex items-center gap-2 mb-3">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            <h3 class="font-mono text-xs uppercase tracking-wider font-semibold" style="color: var(--text-primary);">Builder Stack</h3>
+          </div>
+          <p class="text-sm leading-relaxed mb-4" style="color: var(--text-secondary);">
+            End-to-end product engineering — from database schemas and multi-tenant APIs to mobile store rollouts and payment webhooks.
+          </p>
+          <div class="flex flex-wrap gap-2">
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md border" style="background: var(--surface-subtle); border-color: var(--border);">Next.js 15</span>
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md border" style="background: var(--surface-subtle); border-color: var(--border);">React 19</span>
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md border" style="background: var(--surface-subtle); border-color: var(--border);">TypeScript</span>
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md border" style="background: var(--surface-subtle); border-color: var(--border);">Node.js</span>
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md border" style="background: var(--surface-subtle); border-color: var(--border);">PostgreSQL / Prisma</span>
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md border" style="background: var(--surface-subtle); border-color: var(--border);">Supabase</span>
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md border" style="background: var(--surface-subtle); border-color: var(--border);">Redis / BullMQ</span>
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md border" style="background: var(--surface-subtle); border-color: var(--border);">M-Pesa Daraja</span>
+          </div>
+        </div>
+
+        <div class="bento-card rounded-2xl p-6">
+          <div class="flex items-center gap-2 mb-3">
+            <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+            <h3 class="font-mono text-xs uppercase tracking-wider font-semibold" style="color: var(--text-primary);">Breaker Stack</h3>
+          </div>
+          <p class="text-sm leading-relaxed mb-4" style="color: var(--text-secondary);">
+            Practical offensive testing, systems-level inspection, and compliance readiness — finding the cracks before launch day does.
+          </p>
+          <div class="flex flex-wrap gap-2">
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md border" style="background: var(--surface-subtle); border-color: var(--border);">VAPT / OWASP</span>
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md border" style="background: var(--surface-subtle); border-color: var(--border);">API Hardening</span>
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md border" style="background: var(--surface-subtle); border-color: var(--border);">C++17</span>
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md border" style="background: var(--surface-subtle); border-color: var(--border);">eBPF / inotify</span>
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md border" style="background: var(--surface-subtle); border-color: var(--border);">Python</span>
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md border" style="background: var(--surface-subtle); border-color: var(--border);">Incident Response</span>
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md border" style="background: var(--surface-subtle); border-color: var(--border);">ODPC Compliance</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom CTA Banner -->
+    <section
+      class="bento-card rounded-3xl p-7 sm:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6"
+    >
+      <div class="max-w-xl">
+        <p class="font-mono text-xs uppercase tracking-widest mb-2" style="color: var(--accent);">
+          // 03. next_move
+        </p>
+        <h2 class="adaptive-heading font-display text-2xl sm:text-3xl font-bold tracking-tight mb-2">
+          Have a system to ship — or break politely?
+        </h2>
+        <p class="text-sm sm:text-base" style="color: var(--text-secondary);">
+          Available for select 2027 full-stack builds, architecture reviews, and authorized security assessments.
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-3 shrink-0">
+        <button
+          onclick="openPitchModal()"
+          class="px-5 py-3 rounded-xl text-sm font-semibold transition hover:opacity-90 active:scale-[0.98] cursor-pointer"
+          style="background: var(--btn-primary-bg); color: var(--btn-primary-text);"
+        >
+          Pitch Your Delusion
+        </button>
+        <a
+          id="cta-cv-download"
+          href="./Faraj_Omar_CV.pdf"
+          download="Faraj_Omar_CV.pdf"
+          class="px-4 py-3 rounded-xl text-sm font-mono border transition hover:opacity-85"
+          style="background: var(--surface-subtle); border-color: var(--border); color: var(--text-primary);"
+        >
+          Download CV
+        </a>
+        <button
+          onclick="copyEmail()"
+          class="px-4 py-3 rounded-xl text-sm font-mono border transition hover:opacity-85 cursor-pointer"
+          style="background: var(--surface-subtle); border-color: var(--border); color: var(--text-primary);"
+        >
+          Copy Email
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="relative z-10 border-t mt-auto" style="border-color: var(--border); background: var(--bg);">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono" style="color: var(--text-muted);">
+      <p>© 2026 Faraj Omar Okech</p>
+      <div class="flex flex-wrap items-center justify-center gap-5">
+        <a id="link-cv" href="./Faraj_Omar_CV.pdf" target="_blank" rel="noreferrer" class="hover:opacity-80 transition">CV</a>
+        <a id="link-github" href="https://github.com/Omarfaraj" target="_blank" rel="noreferrer" class="hover:opacity-80 transition">GitHub</a>
+        <a id="link-linkedin" href="https://www.linkedin.com/in/faraj-omar" target="_blank" rel="noreferrer" class="hover:opacity-80 transition">LinkedIn</a>
+        <button onclick="openPitchModal()" class="hover:opacity-80 cursor-pointer" style="color: var(--text-primary);">Pitch</button>
+        <button onclick="setMode('builder')" class="hover:text-emerald-500 cursor-pointer">Builder</button>
+        <button onclick="setMode('breaker')" class="hover:text-amber-400 cursor-pointer">Breaker</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       SLIDE-OVER CASE STUDY DRAWER
+       ===================================================================== -->
+  <div id="drawer-overlay" class="closed fixed inset-0 z-50 flex justify-end bg-black/60 backdrop-blur-sm" onclick="closeDrawerOnBackdrop(event)">
+    <aside
+      id="drawer-panel"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="drawer-title"
+      class="w-full max-w-lg h-full border-l p-6 sm:p-8 overflow-y-auto flex flex-col justify-between shadow-2xl"
+      style="background: var(--bg-elevated); border-color: var(--border); color: var(--text-primary);"
+    >
+      <div>
+        <div class="flex items-start justify-between gap-4 mb-6 pb-4 border-b" style="border-color: var(--border);">
+          <div>
+            <p id="drawer-kicker" class="font-mono text-[11px] uppercase tracking-wider font-semibold mb-1" style="color: var(--accent);">Case Study</p>
+            <h3 id="drawer-title" class="adaptive-heading font-display text-2xl sm:text-3xl font-bold tracking-tight">Project Title</h3>
+          </div>
+          <button
+            onclick="closeDrawer()"
+            aria-label="Close drawer"
+            class="p-2 rounded-lg border transition hover:opacity-75 cursor-pointer"
+            style="border-color: var(--border); color: var(--text-secondary);"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="space-y-6">
+          <div>
+            <h4 class="font-mono text-[11px] uppercase tracking-wider mb-2" style="color: var(--text-muted);">// The Problem</h4>
+            <p id="drawer-problem" class="text-sm sm:text-base leading-relaxed" style="color: var(--text-secondary);"></p>
+          </div>
+
+          <div>
+            <h4 id="drawer-how-label" class="font-mono text-[11px] uppercase tracking-wider mb-2" style="color: var(--text-muted);">// How I Built It</h4>
+            <p id="drawer-how" class="text-sm sm:text-base leading-relaxed" style="color: var(--text-secondary);"></p>
+          </div>
+
+          <div>
+            <h4 class="font-mono text-[11px] uppercase tracking-wider mb-2" style="color: var(--text-muted);">// Tech Stack</h4>
+            <div id="drawer-stack" class="flex flex-wrap gap-2"></div>
+          </div>
+
+          <div class="p-4 rounded-xl border" style="background: var(--accent-soft); border-color: var(--accent-border);">
+            <p class="font-mono text-[11px] uppercase tracking-wider mb-1 font-semibold" style="color: var(--accent);">Dry Takeaway</p>
+            <p id="drawer-takeaway" class="text-sm italic leading-relaxed" style="color: var(--text-primary);"></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-6 mt-8 border-t flex items-center justify-between gap-3" style="border-color: var(--border);">
+        <button
+          onclick="closeDrawer()"
+          class="px-4 py-2 rounded-lg text-xs font-mono border cursor-pointer hover:opacity-80"
+          style="border-color: var(--border); color: var(--text-secondary);"
+        >
+          ESC to close
+        </button>
+        <button
+          onclick="closeDrawer(); openPitchModal();"
+          class="px-4 py-2 rounded-lg text-xs font-semibold cursor-pointer hover:opacity-90"
+          style="background: var(--btn-primary-bg); color: var(--btn-primary-text);"
+        >
+          Build Something Like This →
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- =====================================================================
+       "PITCH YOUR DELUSION" INTERACTIVE MODAL
+       ===================================================================== -->
+  <div
+    id="pitch-modal"
+    class="closed fixed inset-0 z-50 items-center justify-center p-4 bg-black/70 backdrop-blur-sm"
+    onclick="if (event.target === this) closePitchModal();"
+  >
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="pitch-title"
+      class="w-full max-w-lg rounded-2xl border p-6 sm:p-7 shadow-2xl"
+      style="background: var(--bg-elevated); border-color: var(--border); color: var(--text-primary);"
+    >
+      <div class="flex items-start justify-between gap-4 mb-4">
+        <div>
+          <p class="font-mono text-[11px] uppercase tracking-wider font-semibold mb-1" style="color: var(--accent);">$ init pitch</p>
+          <h3 id="pitch-title" class="adaptive-heading font-display text-2xl font-bold tracking-tight">Pitch Your Delusion</h3>
+        </div>
+        <button
+          onclick="closePitchModal()"
+          aria-label="Close modal"
+          class="p-1.5 rounded-lg border cursor-pointer hover:opacity-75"
+          style="border-color: var(--border); color: var(--text-secondary);"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <p class="text-sm mb-4" style="color: var(--text-secondary);">
+        Pick the flavor of your idea for an instant, brutally honest readiness verdict:
+      </p>
+
+      <div class="grid grid-cols-2 gap-2.5 mb-5">
+        <button
+          type="button"
+          onclick="selectVibe('saas', this)"
+          class="vibe-btn text-left p-3 rounded-xl border text-xs sm:text-sm font-medium transition cursor-pointer"
+          style="background: var(--surface-subtle); border-color: var(--border);"
+        >
+          Full-Stack SaaS
+        </button>
+        <button
+          type="button"
+          onclick="selectVibe('mobile', this)"
+          class="vibe-btn text-left p-3 rounded-xl border text-xs sm:text-sm font-medium transition cursor-pointer"
+          style="background: var(--surface-subtle); border-color: var(--border);"
+        >
+          Mobile App
+        </button>
+        <button
+          type="button"
+          onclick="selectVibe('vapt', this)"
+          class="vibe-btn text-left p-3 rounded-xl border text-xs sm:text-sm font-medium transition cursor-pointer"
+          style="background: var(--surface-subtle); border-color: var(--border);"
+        >
+          Security Audit / VAPT
+        </button>
+        <button
+          type="button"
+          onclick="selectVibe('napkin', this)"
+          class="vibe-btn text-left p-3 rounded-xl border text-xs sm:text-sm font-medium transition cursor-pointer"
+          style="background: var(--surface-subtle); border-color: var(--border);"
+        >
+          2 AM Napkin Sketch
+        </button>
+      </div>
+
+      <!-- Verdict Box -->
+      <div
+        id="verdict-box"
+        class="p-4 rounded-xl border mb-5 font-mono text-xs sm:text-[13px] leading-relaxed"
+        style="background: var(--accent-soft); border-color: var(--accent-border); color: var(--text-primary);"
+      >
+        Select a project vibe above to generate your readiness verdict.
+      </div>
+
+      <!-- One-click Email Copy + mailto -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3 rounded-xl border font-mono text-xs sm:text-sm" style="background: var(--surface-subtle); border-color: var(--border);">
+        <div class="truncate">
+          <span class="text-[11px] mr-2" style="color: var(--text-muted);">EMAIL</span>
+          <span id="contact-email">omarfaraj355@gmail.com</span>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <a
+            id="mailto-link"
+            href="mailto:omarfaraj355@gmail.com"
+            class="px-3 py-1.5 rounded-lg text-xs font-medium border transition hover:opacity-80"
+            style="border-color: var(--border); color: var(--text-primary);"
+          >
+            Open Mail
+          </a>
+          <button
+            onclick="copyEmail()"
+            class="px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer transition hover:opacity-90"
+            style="background: var(--btn-primary-bg); color: var(--btn-primary-text);"
+          >
+            Copy Email
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div
+    id="toast"
+    role="status"
+    aria-live="polite"
+    class="hidden-toast fixed bottom-6 right-6 z-50 px-4 py-2.5 rounded-xl border font-mono text-xs shadow-xl"
+    style="background: var(--bg-elevated); border-color: var(--accent-border); color: var(--text-primary);"
+  >
+    Copied to clipboard.
+  </div>
+
+  <script>
+    // =========================================================================
+    // SINGLE PLACE TO CUSTOMIZE YOUR CONTACT INFO & LINKS
+    // =========================================================================
+    const SITE_CONFIG = {
+      email: 'omarfaraj355@gmail.com',
+      githubUrl: 'https://github.com/Omarfaraj',
+      linkedinUrl: 'https://www.linkedin.com/in/faraj-omar',
+      cvUrl: './Faraj_Omar_CV.pdf',
+    };
+
+    // Hydrate contact links from SITE_CONFIG
+    document.getElementById('contact-email').textContent = SITE_CONFIG.email;
+    document.getElementById('mailto-link').href = `mailto:${SITE_CONFIG.email}`;
+    document.getElementById('link-github').href = SITE_CONFIG.githubUrl;
+    document.getElementById('link-linkedin').href = SITE_CONFIG.linkedinUrl;
+    document.getElementById('hero-cv-link').href = SITE_CONFIG.cvUrl;
+    document.getElementById('cta-cv-download').href = SITE_CONFIG.cvUrl;
+    document.getElementById('link-cv').href = SITE_CONFIG.cvUrl;
+
+    // =========================================================================
+    // CASE STUDY DATA
+    // =========================================================================
+    const CASE_STUDIES = {
+      transportbook: {
+        kicker: 'Flagship · Logistics Platform',
+        title: 'TransportBook',
+        problem: 'Inter-county parcel and logistics bookings were still being tracked across fragile spreadsheets, WhatsApp threads, and phone calls with zero role separation.',
+        howLabel: '// How I Built It',
+        how: 'Engineered a multi-role platform with Node.js, Prisma, and PostgreSQL featuring live route tracking, dispatch workflows, and a production rollout on Google Play Console.',
+        stack: ['Node.js', 'Prisma', 'PostgreSQL', 'Google Play Console', 'REST API'],
+        takeaway: 'Replacing "I sent it with the morning bus, call the conductor" with actual database state changes is deeply satisfying.'
+      },
+      schoolflow: {
+        kicker: 'Multi-Tenant SaaS',
+        title: 'SchoolFlow',
+        problem: 'Schools needed reliable multi-tenant management with automated fee reconciliation and parent notifications—without cross-tenant data leaks.',
+        howLabel: '// How I Built It',
+        how: 'Built on Next.js 15.5, React 19, and TypeScript with Redis/BullMQ background workers, WhatsApp webhooks, and M-Pesa Daraja payment integration.',
+        stack: ['Next.js 15.5', 'React 19', 'TypeScript', 'Redis/BullMQ', 'WhatsApp Webhooks', 'M-Pesa Daraja'],
+        takeaway: 'Webhooks always fire twice when you least expect it. Idempotency locks are a lifestyle choice.'
+      },
+      babiito: {
+        kicker: 'Client Work · babiito.co.ke',
+        title: 'Babiito Bakes & Cakes',
+        problem: 'A growing bakery needed a fast, branded ordering CRM with instant status visibility instead of buried DM order requests.',
+        howLabel: '// How I Built It',
+        how: 'Delivered a Next.js + Supabase CRM with realtime order tracking, browser push subscriptions, and automated branded receipt sequences.',
+        stack: ['Next.js', 'Supabase', 'Realtime', 'Web Push API'],
+        takeaway: 'Yes, I put realtime pub/sub on cake orders. No, I do not regret it.'
+      },
+      whynot: {
+        kicker: 'R&D / Side Quests',
+        title: 'The "Why Not?" Lab',
+        problem: 'Sometimes you just want to test weird ideas across 3D automation, algorithmic trading, and network congestion physics.',
+        howLabel: '// How I Built It',
+        how: 'Built anime-maker (Python CLI generating Blender 3D scenes from scripts), dle-lab (4h BTCUSDT trading bot deployed on Railway), and NFCCW (network flow & congestion control workbench).',
+        stack: ['Python', 'Blender CLI', 'Railway', 'BTCUSDT Bot', 'NFCCW'],
+        takeaway: 'Not every repo needs a Series A pitch deck. Some just need to run at 2 AM without crashing.'
+      },
+      dpi: {
+        kicker: 'Systems & Active Defense',
+        title: 'Algorithmic DPI & IDS',
+        problem: 'Inspecting high-throughput packets without choking latency requires moving past naive regex loops in userspace.',
+        howLabel: '// How I Broke & Built It',
+        how: 'Implemented a C++17 zero-copy fastpath DPI scanner paired with Bloom filter lookups, active defense IPS logic, and eBPF/inotify roots.',
+        stack: ['C++17', 'Zero-Copy Fastpath', 'Bloom Filter', 'eBPF', 'inotify', 'IPS'],
+        takeaway: 'Memory safety and speed are best friends—until a single pointer reminds you who is boss.'
+      },
+      'ku-vapt': {
+        kicker: 'Offensive Security Assessment',
+        title: 'Kenyatta University VAPT',
+        problem: 'Web and API surfaces needed thorough vulnerability discovery before attackers found the misconfigurations first.',
+        howLabel: '// How I Broke It',
+        how: 'Executed structured vulnerability assessment and penetration testing across web and API endpoints, prioritizing exploitable findings and remediation guidance.',
+        stack: ['VAPT', 'OWASP', 'API Security', 'Web Pentesting', 'Remediation'],
+        takeaway: 'If your endpoint trusts a client-side role flag, we are going to have a short, memorable conversation.'
+      },
+      'igf-odpc': {
+        kicker: 'Governance & Crisis Ops',
+        title: 'IGF 2026 & ODPC Compliance',
+        problem: 'Technical defense means very little without coordinated incident response and local data protection compliance.',
+        howLabel: '// How I Operated',
+        how: 'Participated in the IGF 2026 Nairobi Youth Cybersecurity Training crisis exercise at KICC and supported practical ODPC data protection compliance workflows.',
+        stack: ['IGF 2026', 'KICC Crisis Exercise', 'Incident Response', 'ODPC Compliance'],
+        takeaway: 'Real crisis simulations teach you how fast everyone forgets the playbook when the clock starts ticking.'
+      }
+    };
+
+    const VIBE_VERDICTS = {
+      saas: 'Verdict: READY. Bring the domain, the database requirements, and at least one payment flow. I will handle the multi-tenancy, queues, and edge cases you forgot to draw.',
+      mobile: 'Verdict: READY. Yes, we can ship it to the Play Console without it looking like a wrapped PDF from 2014.',
+      vapt: 'Verdict: FAVORITE. Send the scope and authorization letter. I will break it politely before someone else does it loudly.',
+      napkin: 'Verdict: CAUTION. Take a photo of the napkin, explain the core loop in three sentences, and we will turn that 2 AM hallucination into a scoped v1.'
+    };
+
+    // =========================================================================
+    // LIVE NAIROBI CLOCK (EAT, UTC+3)
+    // =========================================================================
+    const liveClock = document.getElementById('live-clock');
+    function updateClock() {
+      try {
+        const formatted = new Intl.DateTimeFormat('en-GB', {
+          timeZone: 'Africa/Nairobi',
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: false,
+        }).format(new Date());
+        liveClock.textContent = `${formatted} EAT`;
+      } catch (e) {
+        liveClock.textContent = 'EAT';
+      }
+    }
+    updateClock();
+    setInterval(updateClock, 30000);
+
+    // =========================================================================
+    // SCROLL PROGRESS BAR
+    // =========================================================================
+    const scrollProgress = document.getElementById('scroll-progress');
+    window.addEventListener('scroll', () => {
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0;
+      scrollProgress.style.width = `${Math.min(100, Math.max(0, pct))}%`;
+    }, { passive: true });
+
+    // =========================================================================
+    // MODE SWITCHING (with localStorage persistence + accurate pill sizing)
+    // =========================================================================
+    const body = document.body;
+    const btnBuilder = document.getElementById('btn-builder');
+    const btnBreaker = document.getElementById('btn-breaker');
+    const indicator = document.getElementById('toggle-indicator');
+    const gridBuilder = document.getElementById('grid-builder');
+    const gridBreaker = document.getElementById('grid-breaker');
+    const sectionEyebrow = document.getElementById('section-eyebrow');
+    const sectionHeading = document.getElementById('section-heading');
+    const heroCardLabel = document.getElementById('hero-card-label');
+    const modeShortcutLabel = document.getElementById('mode-shortcut-label');
+
+    function updateTogglePill(mode) {
+      const target = mode === 'builder' ? btnBuilder : btnBreaker;
+      if (!target || !indicator) return;
+      indicator.style.width = `${target.offsetWidth}px`;
+      indicator.style.transform = `translateX(${target.offsetLeft - 4}px)`;
+    }
+
+    function setMode(mode) {
+      const next = mode === 'breaker' ? 'breaker' : 'builder';
+      body.setAttribute('data-mode', next);
+      const isBuilder = next === 'builder';
+
+      try {
+        localStorage.setItem('faraj_portfolio_mode', next);
+      } catch (e) {}
+
+      btnBuilder.setAttribute('aria-selected', String(isBuilder));
+      btnBreaker.setAttribute('aria-selected', String(!isBuilder));
+
+      btnBuilder.style.color = isBuilder ? '#ffffff' : 'var(--text-secondary)';
+      btnBreaker.style.color = !isBuilder ? '#fbbf24' : 'var(--text-secondary)';
+
+      heroCardLabel.textContent = isBuilder ? 'status.json · builder' : 'status.log · breaker';
+      modeShortcutLabel.textContent = isBuilder ? 'Switch to Breaker' : 'Switch to Builder';
+
+      if (isBuilder) {
+        sectionEyebrow.textContent = '// 01. builder_mode';
+        sectionHeading.textContent = 'Shipped Platforms & Client Builds';
+        gridBreaker.classList.replace('active-panel', 'hidden-panel');
+        gridBuilder.classList.replace('hidden-panel', 'active-panel');
+      } else {
+        sectionEyebrow.textContent = '// 01. breaker_mode';
+        sectionHeading.textContent = 'Security Systems, VAPT & Live Terminal';
+        gridBuilder.classList.replace('active-panel', 'hidden-panel');
+        gridBreaker.classList.replace('hidden-panel', 'active-panel');
+      }
+
+      requestAnimationFrame(() => updateTogglePill(next));
+    }
+
+    function toggleMode() {
+      const current = body.getAttribute('data-mode') || 'builder';
+      setMode(current === 'builder' ? 'breaker' : 'builder');
+    }
+
+    // Re-measure pill on fonts ready and resize
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => updateTogglePill(body.getAttribute('data-mode') || 'builder'));
+    }
+
+    // =========================================================================
+    // CURSOR-TRACKING SPOTLIGHT & SUBTLE TILT
+    // =========================================================================
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.querySelectorAll('.bento-card').forEach((card) => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        card.style.setProperty('--mouse-x', `${x}px`);
+        card.style.setProperty('--mouse-y', `${y}px`);
+
+        if (!prefersReducedMotion && !card.querySelector('#terminal-input')) {
+          const rx = ((y - rect.height / 2) / rect.height) * -2.6;
+          const ry = ((x - rect.width / 2) / rect.width) * 2.6;
+          card.style.transform = `translateY(-2px) perspective(950px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+        }
+      });
+
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = '';
+      });
+    });
+
+    // =========================================================================
+    // CASE STUDY SLIDE-OVER DRAWER
+    // =========================================================================
+    const drawerOverlay = document.getElementById('drawer-overlay');
+
+    function openDrawer(id) {
+      const data = CASE_STUDIES[id];
+      if (!data) return;
+      document.getElementById('drawer-kicker').textContent = data.kicker;
+      document.getElementById('drawer-title').textContent = data.title;
+      document.getElementById('drawer-problem').textContent = data.problem;
+      document.getElementById('drawer-how-label').textContent = data.howLabel;
+      document.getElementById('drawer-how').textContent = data.how;
+      document.getElementById('drawer-takeaway').textContent = data.takeaway;
+
+      const stackWrap = document.getElementById('drawer-stack');
+      stackWrap.innerHTML = '';
+      data.stack.forEach((tech) => {
+        const pill = document.createElement('span');
+        pill.className = 'font-mono text-[11px] px-2.5 py-1 rounded-md border';
+        pill.style.background = 'var(--surface-subtle)';
+        pill.style.borderColor = 'var(--border)';
+        pill.textContent = tech;
+        stackWrap.appendChild(pill);
+      });
+
+      drawerOverlay.classList.remove('closed');
+      drawerOverlay.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeDrawer() {
+      drawerOverlay.classList.remove('open');
+      drawerOverlay.classList.add('closed');
+      document.body.style.overflow = '';
+    }
+
+    function closeDrawerOnBackdrop(e) {
+      if (e.target === drawerOverlay) closeDrawer();
+    }
+
+    // =========================================================================
+    // LIVE INTERACTIVE MINI-TERMINAL (with history + extra commands)
+    // =========================================================================
+    const termOutput = document.getElementById('terminal-output');
+    const termInput = document.getElementById('terminal-input');
+    const cmdHistory = [];
+    let historyIdx = -1;
+
+    const TERM_COMMANDS = {
+      help: 'Commands: <span class="text-amber-300">whoami</span>, <span class="text-amber-300">stack</span>, <span class="text-amber-300">vapt</span>, <span class="text-amber-300">cv</span>, <span class="text-amber-300">ls</span>, <span class="text-amber-300">cat flag.txt</span>, <span class="text-amber-300">contact</span>, <span class="text-amber-300">date</span>, <span class="text-amber-300">mode builder</span>, <span class="text-amber-300">sudo hire</span>, <span class="text-amber-300">clear</span>',
+      whoami: 'Faraj Omar Okech — Full-Stack Engineer &amp; Offensive Security Practitioner based in Kenya. Turns 2 AM ideas into hardened software.',
+      stack: 'Builder: Next.js 15.5, React 19, TypeScript, Node.js, Prisma, PostgreSQL, Supabase, Redis/BullMQ, M-Pesa Daraja.<br>Breaker: C++17, eBPF, Python, Kali Linux, VAPT, ODPC compliance.',
+      vapt: 'Recent ops: Kenyatta University VAPT (web &amp; API hardening), IGF 2026 KICC crisis exercise, Algorithmic DPI &amp; IDS (C++17 zero-copy scanner).',
+      ls: '<span class="text-green-400">transportbook/</span>  <span class="text-green-400">schoolflow/</span>  <span class="text-green-400">babiito/</span>  <span class="text-green-400">dpi-ids/</span>  <span class="text-amber-300">flag.txt</span>',
+      'cat flag.txt': '<span class="text-amber-300">flag{never_trust_client_side_roles_2026}</span>',
+      contact: () => `Email: <span class="text-amber-300">${SITE_CONFIG.email}</span> (run <span class="text-amber-300">sudo hire</span> to open the pitch modal)`,
+      cv: () => `CV: <a href="${SITE_CONFIG.cvUrl}" target="_blank" rel="noreferrer" class="underline text-amber-300">View Faraj_Omar_CV.pdf</a> · <a href="${SITE_CONFIG.cvUrl}" download="Faraj_Omar_CV.pdf" class="underline text-green-400">Download</a>`,
+      date: () => new Date().toLocaleString('en-GB', { timeZone: 'Africa/Nairobi' }) + ' EAT',
+      'mode builder': () => {
+        setTimeout(() => setMode('builder'), 250);
+        return 'Switching to Builder Mode...';
+      },
+      'mode breaker': 'Already inside Breaker Mode. Stay focused.',
+      'sudo hire': () => {
+        setTimeout(() => openPitchModal(), 450);
+        return '<span class="text-amber-300">[sudo] password for recruiter:</span> Just kidding. Opening "Pitch Your Delusion" modal...';
+      }
+    };
+
+    function escapeHtml(str) {
+      return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function appendTermLine(html) {
+      const div = document.createElement('div');
+      div.innerHTML = html;
+      termOutput.appendChild(div);
+      termOutput.scrollTop = termOutput.scrollHeight;
+    }
+
+    function executeTerminalCommand(raw) {
+      const trimmed = raw.trim();
+      if (!trimmed) return;
+      const cmd = trimmed.toLowerCase();
+
+      cmdHistory.push(trimmed);
+      historyIdx = cmdHistory.length;
+
+      appendTermLine(`<span class="text-zinc-500">guest@faraj:~$</span> ${escapeHtml(trimmed)}`);
+
+      if (cmd === 'clear') {
+        termOutput.innerHTML = '';
+        return;
+      }
+
+      const handler = TERM_COMMANDS[cmd];
+      if (handler) {
+        appendTermLine(typeof handler === 'function' ? handler() : handler);
+      } else {
+        appendTermLine(`<span class="text-red-400">command not found:</span> ${escapeHtml(trimmed)}. Try <span class="text-amber-300">help</span>.`);
+      }
+    }
+
+    function handleTerminalSubmit(e) {
+      e.preventDefault();
+      executeTerminalCommand(termInput.value);
+      termInput.value = '';
+    }
+
+    function runQuickCmd(cmd) {
+      executeTerminalCommand(cmd);
+      termInput.focus();
+    }
+
+    termInput.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowUp') {
+        if (historyIdx > 0) {
+          historyIdx -= 1;
+          termInput.value = cmdHistory[historyIdx];
+        }
+        e.preventDefault();
+      } else if (e.key === 'ArrowDown') {
+        if (historyIdx < cmdHistory.length - 1) {
+          historyIdx += 1;
+          termInput.value = cmdHistory[historyIdx];
+        } else {
+          historyIdx = cmdHistory.length;
+          termInput.value = '';
+        }
+        e.preventDefault();
+      }
+    });
+
+    // =========================================================================
+    // PITCH MODAL & TOAST
+    // =========================================================================
+    const pitchModal = document.getElementById('pitch-modal');
+    const toast = document.getElementById('toast');
+    let toastTimer = null;
+
+    function openPitchModal() {
+      pitchModal.classList.remove('closed');
+      pitchModal.classList.add('open');
+    }
+
+    function closePitchModal() {
+      pitchModal.classList.remove('open');
+      pitchModal.classList.add('closed');
+    }
+
+    function selectVibe(key, btn) {
+      document.querySelectorAll('.vibe-btn').forEach((b) => {
+        b.style.borderColor = 'var(--border)';
+        b.style.background = 'var(--surface-subtle)';
+      });
+      btn.style.borderColor = 'var(--accent)';
+      btn.style.background = 'var(--accent-soft)';
+      document.getElementById('verdict-box').textContent = VIBE_VERDICTS[key];
+    }
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.remove('hidden-toast');
+      toast.classList.add('show-toast');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('show-toast');
+        toast.classList.add('hidden-toast');
+      }, 2400);
+    }
+
+    async function copyEmail() {
+      const email = SITE_CONFIG.email;
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(email);
+        } else {
+          const temp = document.createElement('textarea');
+          temp.value = email;
+          temp.style.position = 'fixed';
+          temp.style.opacity = '0';
+          document.body.appendChild(temp);
+          temp.select();
+          document.execCommand('copy');
+          document.body.removeChild(temp);
+        }
+        showToast(`Copied ${email} to clipboard.`);
+      } catch (err) {
+        showToast('Copy failed — please select manually.');
+      }
+    }
+
+    // =========================================================================
+    // KEYBOARD SHORTCUTS
+    // =========================================================================
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeDrawer();
+        closePitchModal();
+        return;
+      }
+
+      const activeTag = (document.activeElement && document.activeElement.tagName) || '';
+      const isTyping = activeTag === 'INPUT' || activeTag === 'TEXTAREA';
+      if (!isTyping && e.key.toLowerCase() === 'm' && !e.metaKey && !e.ctrlKey && !e.altKey) {
+        toggleMode();
+      }
+    });
+
+    // Initialize saved or default mode
+    let initialMode = 'builder';
+    try {
+      const saved = localStorage.getItem('faraj_portfolio_mode');
+      if (saved === 'breaker' || saved === 'builder') initialMode = saved;
+    } catch (e) {}
+
+    setMode(initialMode);
+    window.addEventListener('load', () => updateTogglePill(body.getAttribute('data-mode') || 'builder'));
+    window.addEventListener('resize', () => updateTogglePill(body.getAttribute('data-mode') || 'builder'));
+  </script>
+</body>
+</html>
