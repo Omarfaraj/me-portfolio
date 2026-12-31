@@ -6,7 +6,7 @@
   <title>Faraj Omar Okech — Archival Dossier</title>
   <meta
     name="description"
-    content="Archival Dossier of Faraj Omar Okech — Full-Stack Engineer & Offensive Security Practitioner based in Kenya."
+    content="Portfolio & Field Dossier of Faraj Omar Okech — Full-Stack & Cybersecurity Engineer based in Kenya."
   />
 
   <!-- Minimal Inline SVG Favicon -->
@@ -45,42 +45,41 @@
 
   <style>
     /* =====================================================================
-       THEME: BUILDER MODE (Warm Archival Newsprint)
+       DESIGN TOKENS: BUILDER MODE (Warm Archival Newsprint)
        ===================================================================== */
     :root {
       --bg: #F5F2EB;
-      --bg-alt: #EDE9E0;
+      --bg-alt: #ECE8DF;
       --bg-panel: #F8F5EF;
       --ink: #141413;
-      --ink-secondary: #5E5A52;
-      --ink-muted: #7C776E;
-      --rule: #D8D3C7;
-      --rule-strong: #9E988B;
+      --ink-secondary: #58534B;
+      --ink-muted: #6B665D;
+      --rule: #D6D1C4;
+      --rule-strong: #9B9588;
       --accent: #B5482A;
       --row-hover: rgba(20, 20, 19, 0.035);
-      --code-bg: #EDE9E0;
-      --grain-opacity: 0.03;
+      --code-bg: #ECE8DF;
+      --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     /* =====================================================================
-       THEME: BREAKER MODE (Matte Slate-Black)
+       DESIGN TOKENS: BREAKER MODE (Matte Archival Slate-Black)
        ===================================================================== */
     body[data-mode="breaker"] {
       --bg: #0E0F10;
       --bg-alt: #141618;
       --bg-panel: #121315;
-      --ink: #EAE6DF;
-      --ink-secondary: #8A857B;
-      --ink-muted: #6E6A62;
-      --rule: #26282B;
-      --rule-strong: #4A4D52;
+      --ink: #EAE6DC;
+      --ink-secondary: #A39E93;
+      --ink-muted: #8B8579;
+      --rule: #2A2A27;
+      --rule-strong: #4F4D47;
       --accent: #D4A359;
-      --row-hover: rgba(234, 230, 223, 0.04);
+      --row-hover: rgba(234, 230, 220, 0.045);
       --code-bg: #141618;
-      --grain-opacity: 0.038;
     }
 
-    /* Strictly zero border radius everywhere */
+    /* Strictly zero border-radius everywhere */
     * {
       border-radius: 0px !important;
     }
@@ -94,28 +93,31 @@
       background-color: var(--bg);
       color: var(--ink);
       font-family: 'Inter', system-ui, sans-serif;
-      transition: background-color 0.3s ease, color 0.3s ease;
+      transition: background-color 0.28s ease, color 0.28s ease;
       overflow-x: hidden;
     }
 
-    /* Subtle tactile paper grain */
-    .paper-grain {
-      pointer-events: none;
-      position: fixed;
-      inset: 0;
-      z-index: 60;
-      opacity: var(--grain-opacity);
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
-      background-repeat: repeat;
-      background-size: 180px 180px;
-    }
-
-    /* 1px Hairline utilities */
+    /* 1px Hairline divider utilities */
     .rule-t { border-top: 1px solid var(--rule); }
     .rule-b { border-bottom: 1px solid var(--rule); }
     .rule-l { border-left: 1px solid var(--rule); }
     .rule-r { border-right: 1px solid var(--rule); }
     .rule-all { border: 1px solid var(--rule); }
+
+    /* Reading progress hairline fixed inside header */
+    #reading-progress {
+      position: absolute;
+      left: 0;
+      bottom: -1px;
+      height: 2px;
+      width: 100%;
+      background-color: var(--accent);
+      transform-origin: left center;
+      transform: scaleX(0);
+      will-change: transform;
+      pointer-events: none;
+      z-index: 40;
+    }
 
     /* Mode underline indicator */
     .mode-underline {
@@ -123,10 +125,119 @@
       bottom: -1px;
       height: 2px;
       background-color: var(--accent);
-      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), width 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.26s var(--ease-editorial), width 0.26s var(--ease-editorial);
     }
 
-    /* Ledger row hover */
+    /* Mode switch ink-wipe crossfade */
+    #mode-wipe {
+      position: fixed;
+      inset: 0;
+      background-color: var(--accent);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 60;
+      transform: scaleY(0);
+      transform-origin: top center;
+      transition: transform 0.34s var(--ease-editorial), opacity 0.26s ease;
+    }
+    #mode-wipe.active {
+      opacity: 0.14;
+      transform: scaleY(1);
+    }
+    main {
+      transition: opacity 0.22s ease;
+    }
+    body.mode-switching main {
+      opacity: 0.52;
+    }
+
+    /* Editorial underline sweep links */
+    .editorial-link {
+      position: relative;
+      display: inline-block;
+      padding-bottom: 2px;
+      border-bottom: 1px solid var(--rule-strong);
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+    .editorial-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 1px;
+      background-color: var(--accent);
+      transform: scaleX(0);
+      transform-origin: right center;
+      transition: transform 0.28s var(--ease-editorial);
+    }
+    .editorial-link:hover {
+      color: var(--accent);
+    }
+    .editorial-link:hover::after {
+      transform: scaleX(1);
+      transform-origin: left center;
+    }
+
+    /* Staggered mask-reveal on initial load */
+    .mask-wrap {
+      overflow: hidden;
+      display: block;
+    }
+    .mask-line {
+      display: block;
+      transform: translateY(105%);
+      opacity: 0;
+      will-change: transform, opacity;
+      transition: transform 0.78s var(--ease-editorial), opacity 0.52s ease;
+    }
+    body.is-loaded .mask-line {
+      transform: translateY(0%);
+      opacity: 1;
+    }
+    .delay-1 { transition-delay: 0.04s; }
+    .delay-2 { transition-delay: 0.14s; }
+    .delay-3 { transition-delay: 0.24s; }
+    .delay-4 { transition-delay: 0.34s; }
+    .delay-5 { transition-delay: 0.44s; }
+
+    /* Scroll-triggered left-to-right hairline draw */
+    .draw-rule {
+      position: relative;
+    }
+    .draw-rule::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1px;
+      background-color: var(--rule);
+      transform-origin: left center;
+      transform: scaleX(0);
+      transition: transform 0.72s var(--ease-editorial);
+      pointer-events: none;
+    }
+    .draw-rule.in-view::after {
+      transform: scaleX(1);
+    }
+
+    /* Scroll-triggered row fade-up */
+    .reveal-row {
+      opacity: 0;
+      transform: translateY(12px);
+      will-change: transform, opacity;
+      transition: opacity 0.5s ease, transform 0.6s var(--ease-editorial);
+    }
+    .reveal-row.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-row.in-view.is-muted {
+      opacity: 0.68;
+    }
+
+    /* Ledger accordion row hover */
     .ledger-trigger {
       transition: background-color 0.18s ease;
     }
@@ -134,27 +245,16 @@
       background-color: var(--row-hover);
     }
     .ledger-title {
-      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .ledger-index,
-    .expand-icon {
-      transition: color 0.18s ease;
+      transition: transform 0.24s var(--ease-editorial);
     }
     .ledger-trigger:hover .ledger-title {
       transform: translateX(6px);
     }
-    .ledger-trigger:hover .ledger-index,
-    .ledger-trigger:hover .expand-icon,
-    .ledger-trigger[aria-expanded="true"] .ledger-index,
-    .ledger-trigger[aria-expanded="true"] .expand-icon {
-      color: var(--accent) !important;
-    }
 
-    /* Inline accordion */
     .accordion-body {
       display: grid;
       grid-template-rows: 0fr;
-      transition: grid-template-rows 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: grid-template-rows 0.3s var(--ease-editorial);
     }
     .accordion-body.open {
       grid-template-rows: 1fr;
@@ -168,7 +268,7 @@
       transition: opacity 0.22s ease;
     }
     #dossier-panel {
-      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.32s var(--ease-editorial);
     }
     #dossier-overlay.closed {
       pointer-events: none;
@@ -185,20 +285,32 @@
       transform: translateX(0);
     }
 
-    /* Overlays & Modals */
-    #cmd-modal.closed,
-    #pitch-modal.closed {
-      display: none;
+    /* Modals (Ctrl+K & Pitch Your Delusion) */
+    #cmd-modal,
+    #pitch-modal {
+      display: flex;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+    #cmd-modal > div,
+    #pitch-modal > div {
+      transform: translateY(-10px);
+      transition: transform 0.28s var(--ease-editorial);
     }
     #cmd-modal.open,
     #pitch-modal.open {
-      display: flex;
+      opacity: 1;
+      pointer-events: auto;
+    }
+    #cmd-modal.open > div,
+    #pitch-modal.open > div {
+      transform: translateY(0);
     }
 
-    /* Command palette active item */
     .cmd-item {
       border-bottom: 1px solid var(--rule);
-      transition: background-color 0.12s ease;
+      transition: background-color 0.12s ease, color 0.12s ease;
     }
     .cmd-item.active,
     .cmd-item:hover {
@@ -206,38 +318,23 @@
       color: var(--accent);
     }
 
-    /* Editorial underline link */
-    .editorial-link {
-      position: relative;
-      display: inline-block;
-      padding-bottom: 2px;
-      border-bottom: 1px solid var(--rule-strong);
-      transition: border-color 0.2s ease, color 0.2s ease;
+    /* CTF choices */
+    .ctf-choice {
+      border: 1px solid var(--rule);
+      transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
     }
-    .editorial-link:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    /* CTF code line buttons */
-    .ctf-line {
-      display: flex;
-      width: 100%;
-      text-align: left;
-      padding: 4px 10px;
-      transition: background-color 0.15s ease;
-      cursor: pointer;
-    }
-    .ctf-line:hover {
+    .ctf-choice:hover {
+      border-color: var(--ink);
       background-color: var(--row-hover);
     }
-    .ctf-line.wrong {
-      background-color: rgba(181, 72, 42, 0.14);
-      border-left: 2px solid #B5482A;
+    .ctf-choice.correct {
+      border-color: var(--accent);
+      background-color: rgba(212, 163, 89, 0.14);
+      color: var(--ink);
     }
-    .ctf-line.correct {
-      background-color: rgba(212, 163, 89, 0.16);
-      border-left: 2px solid var(--accent);
+    .ctf-choice.wrong {
+      border-color: #B5482A;
+      background-color: rgba(181, 72, 42, 0.12);
     }
 
     /* Vibe selector options */
@@ -268,181 +365,17 @@
       transform: translateY(0);
     }
 
-    .mode-hidden {
-      display: none !important;
-    }
-
-    .cli-scroll::-webkit-scrollbar { width: 4px; }
-    .cli-scroll::-webkit-scrollbar-thumb { background: var(--rule-strong); }
-
-    /* =====================================================================
-       EDITORIAL ANIMATIONS (60fps GPU-accelerated, prefers-reduced-motion safe)
-       ===================================================================== */
-    :root {
-      --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    /* 1. Staggered mask-reveal on initial load */
-    .mask-wrap {
-      overflow: hidden;
-      display: block;
-    }
-    .mask-line {
-      display: block;
-      transform: translateY(105%);
-      opacity: 0;
-      will-change: transform, opacity;
-      transition: transform 0.78s var(--ease-editorial), opacity 0.55s ease;
-    }
-    body.is-loaded .mask-line {
-      transform: translateY(0%);
-      opacity: 1;
-    }
-    .delay-1 { transition-delay: 0.04s; }
-    .delay-2 { transition-delay: 0.14s; }
-    .delay-3 { transition-delay: 0.24s; }
-    .delay-4 { transition-delay: 0.34s; }
-    .delay-5 { transition-delay: 0.44s; }
-
-    /* 2. Scroll-triggered hairline draw (left -> right) & row reveal */
-    .draw-rule {
-      position: relative;
-    }
-    .draw-rule::after {
-      content: '';
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      height: 1px;
-      background-color: var(--rule);
-      transform-origin: left center;
-      transform: scaleX(0);
-      transition: transform 0.72s var(--ease-editorial);
-      pointer-events: none;
-    }
-    .draw-rule.in-view::after {
-      transform: scaleX(1);
-    }
-
-    .reveal-row {
-      opacity: 0;
-      transform: translateY(12px);
-      will-change: transform, opacity;
-      transition: opacity 0.52s ease, transform 0.62s var(--ease-editorial);
-    }
-    .reveal-row.in-view {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* 3. Tactile underline sweep on editorial links */
-    .editorial-link {
-      position: relative;
-      display: inline-block;
-      padding-bottom: 2px;
-      border-bottom: 1px solid var(--rule-strong);
-      transition: color 0.2s ease;
-    }
-    .editorial-link::after {
-      content: '';
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: -1px;
-      height: 1px;
-      background-color: var(--accent);
-      transform: scaleX(0);
-      transform-origin: right center;
-      transition: transform 0.28s var(--ease-editorial);
-    }
-    .editorial-link:hover {
-      color: var(--accent);
-    }
-    .editorial-link:hover::after {
-      transform: scaleX(1);
-      transform-origin: left center;
-    }
-
-    /* 4. Reading progress hairline fixed beneath header */
-    #reading-progress {
-      position: absolute;
-      left: 0;
-      bottom: -1px;
-      height: 2px;
-      width: 100%;
-      background-color: var(--accent);
-      transform-origin: left center;
-      transform: scaleX(0);
-      will-change: transform;
-      pointer-events: none;
-      z-index: 40;
-    }
-
-    /* 5. Mode switch ink-wipe / opacity crossfade */
-    #mode-wipe {
-      position: fixed;
-      inset: 0;
-      background-color: var(--accent);
-      opacity: 0;
-      pointer-events: none;
-      z-index: 55;
-      transform: scaleY(0);
-      transform-origin: top center;
-      transition: transform 0.34s var(--ease-editorial), opacity 0.28s ease;
-    }
-    #mode-wipe.active {
-      opacity: 0.14;
-      transform: scaleY(1);
-    }
-    main {
-      transition: opacity 0.24s ease;
-    }
-    body.mode-switching main {
-      opacity: 0.55;
-    }
-
-    /* Smooth Ctrl+K / Pitch modal backdrop + panel transition */
-    #cmd-modal,
-    #pitch-modal {
-      display: flex;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.22s ease;
-    }
-    #cmd-modal > div,
-    #pitch-modal > div {
-      transform: translateY(-10px);
-      transition: transform 0.28s var(--ease-editorial);
-    }
-    #cmd-modal.closed,
-    #pitch-modal.closed {
-      display: flex;
-      opacity: 0;
-      pointer-events: none;
-    }
-    #cmd-modal.open,
-    #pitch-modal.open {
-      display: flex;
-      opacity: 1;
-      pointer-events: auto;
-    }
-    #cmd-modal.open > div,
-    #pitch-modal.open > div {
-      transform: translateY(0);
-    }
-
-    /* 6. Subtle blinking NOW dot & CLI cursor */
+    /* Subtle blinking NOW dot & CLI cursor */
     @keyframes editorial-blink {
       0%, 49% { opacity: 1; }
-      50%, 100% { opacity: 0.22; }
+      50%, 100% { opacity: 0.2; }
     }
     .now-dot {
       display: inline-block;
       width: 6px;
       height: 6px;
       background-color: var(--accent);
-      margin-right: 6px;
+      margin-right: 7px;
       vertical-align: middle;
       animation: editorial-blink 1.6s steps(1, end) infinite;
     }
@@ -455,6 +388,9 @@
       margin-left: 2px;
       animation: editorial-blink 1.05s steps(1, end) infinite;
     }
+
+    .cli-scroll::-webkit-scrollbar { width: 4px; }
+    .cli-scroll::-webkit-scrollbar-thumb { background: var(--rule-strong); }
 
     @media (prefers-reduced-motion: reduce) {
       .mask-line,
@@ -488,74 +424,83 @@
   </style>
 </head>
 <body data-mode="builder" class="min-h-screen flex flex-col antialiased">
-  <!-- Subtle paper grain -->
-  <div class="paper-grain" aria-hidden="true"></div>
-  <!-- Mode switch ink-wipe overlay -->
+
+  <!-- Ink-wipe mode transition overlay -->
   <div id="mode-wipe" aria-hidden="true"></div>
 
   <!-- =====================================================================
-       MASTHEAD & PERSISTENT HEADER
+       STICKY MASTHEAD & NAVIGATION
        ===================================================================== -->
   <header class="sticky top-0 z-30 rule-b transition-colors duration-300" style="background-color: var(--bg);">
     <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 h-14 flex items-center justify-between gap-4">
-      <!-- Left: Name & Live EAT Clock -->
-      <div class="flex items-baseline gap-3 min-w-0">
+      <!-- Brand + Live EAT Clock -->
+      <div class="flex items-baseline gap-4 min-w-0">
         <a href="#top" class="font-mono text-[11px] sm:text-xs font-medium tracking-[0.14em] uppercase whitespace-nowrap">
-          FARAJ OMAR OKECH
+          FARAJ OMAR OKECH.
         </a>
         <span
           id="eat-clock"
-          class="hidden lg:inline font-mono text-[11px] tracking-[0.06em] tabular-nums whitespace-nowrap"
+          class="hidden xl:inline font-mono text-[11px] tracking-[0.06em] tabular-nums whitespace-nowrap"
           style="color: var(--ink-muted);"
         >
-          KISUMU / NAIROBI · --:--:-- EAT
+          --:--:-- EAT
         </span>
       </div>
 
-      <!-- Center: Sharp Underline Toggle -->
-      <nav role="tablist" aria-label="Portfolio mode" class="relative flex items-center gap-4 sm:gap-7 h-full shrink-0">
-        <button
-          id="tab-builder"
-          role="tab"
-          aria-selected="true"
-          onclick="setMode('builder')"
-          class="font-mono text-[10px] sm:text-[11px] tracking-[0.12em] uppercase h-full flex items-center cursor-pointer whitespace-nowrap"
-        >
-          <span class="hidden sm:inline">01 </span>BUILDER<span class="hidden md:inline">&nbsp;MODE</span>
-        </button>
-        <button
-          id="tab-breaker"
-          role="tab"
-          aria-selected="false"
-          onclick="setMode('breaker')"
-          class="font-mono text-[10px] sm:text-[11px] tracking-[0.12em] uppercase h-full flex items-center cursor-pointer whitespace-nowrap"
-        >
-          <span class="hidden sm:inline">02 </span>BREAKER<span class="hidden md:inline">&nbsp;MODE</span>
-        </button>
-        <span id="mode-underline" class="mode-underline left-0"></span>
+      <!-- Compact Navigation Links -->
+      <nav aria-label="Primary sections" class="hidden md:flex items-center gap-5 font-mono text-[11px] tracking-[0.08em] uppercase" style="color: var(--ink-muted);">
+        <a href="#dossier" class="transition-colors" style="color: inherit;" onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='var(--ink-muted)'">Dossier</a>
+        <a href="#ledger" class="transition-colors" style="color: inherit;" onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='var(--ink-muted)'">Work</a>
+        <a href="#diagnostics" class="transition-colors" style="color: inherit;" onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='var(--ink-muted)'">Diagnostics</a>
+        <a href="#console" class="transition-colors" style="color: inherit;" onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='var(--ink-muted)'">CLI</a>
+        <button type="button" onclick="openPitchModal()" class="uppercase tracking-[0.08em] cursor-pointer transition-colors" style="color: inherit;" onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='var(--ink-muted)'">Contact</button>
       </nav>
 
-      <!-- Right: Command Palette Trigger -->
-      <button
-        onclick="openCmdPalette()"
-        class="font-mono text-[10px] sm:text-[11px] tracking-[0.1em] uppercase whitespace-nowrap cursor-pointer hover:opacity-70 transition-opacity"
-        style="color: var(--accent);"
-      >
-        SEARCH <span class="hidden sm:inline">[⌘K / CTRL+K]</span>
-      </button>
+      <!-- Mode Toggle & Command Palette Trigger -->
+      <div class="flex items-center gap-4 sm:gap-5 h-full shrink-0">
+        <div role="tablist" aria-label="Portfolio mode" class="relative flex items-center gap-3 sm:gap-4 h-full">
+          <button
+            id="tab-builder"
+            role="tab"
+            aria-selected="true"
+            onclick="setMode('builder')"
+            class="font-mono text-[10px] sm:text-[11px] tracking-[0.1em] uppercase h-full flex items-center cursor-pointer whitespace-nowrap"
+          >
+            Builder
+          </button>
+          <button
+            id="tab-breaker"
+            role="tab"
+            aria-selected="false"
+            onclick="setMode('breaker')"
+            class="font-mono text-[10px] sm:text-[11px] tracking-[0.1em] uppercase h-full flex items-center cursor-pointer whitespace-nowrap"
+          >
+            Breaker
+          </button>
+          <span id="mode-underline" class="mode-underline left-0"></span>
+        </div>
+
+        <button
+          type="button"
+          onclick="openCmdPalette()"
+          class="font-mono text-[10px] sm:text-[11px] tracking-[0.1em] uppercase whitespace-nowrap cursor-pointer px-2.5 py-1 rule-all transition-colors"
+          style="color: var(--accent); border-color: var(--rule-strong);"
+        >
+          CTRL+K
+        </button>
+      </div>
     </div>
 
-    <!-- Subtle NOW status strip -->
+    <!-- Thin NOW status strip + Reading Progress Hairline -->
     <div class="rule-t relative" style="background-color: var(--bg-alt);">
       <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-1.5 flex items-center justify-between gap-4">
         <p class="font-mono text-[10px] sm:text-[11px] tracking-[0.04em] truncate" style="color: var(--ink-secondary);">
-          <span class="now-dot" aria-hidden="true"></span><span style="color: var(--accent);">NOW</span> — Shipping TransportBook on Google Play Console &amp; hardening SchoolFlow ahead of pilot onboarding.
+          <span class="now-dot" aria-hidden="true"></span><span style="color: var(--accent);">NOW:</span> Shipping TransportBook on Google Play &middot; Hardening SchoolFlow &middot; Nairobi / Kisumu, KE
         </p>
-        <span id="eat-clock-mobile" class="lg:hidden font-mono text-[10px] tabular-nums shrink-0" style="color: var(--ink-muted);">
+        <span id="eat-clock-mobile" class="xl:hidden font-mono text-[10px] tabular-nums shrink-0" style="color: var(--ink-muted);">
           --:-- EAT
         </span>
       </div>
-      <!-- Scroll-depth reading progress hairline -->
       <div id="reading-progress" aria-hidden="true"></div>
     </div>
   </header>
@@ -565,87 +510,389 @@
     <!-- =====================================================================
          HERO SECTION
          ===================================================================== -->
-    <section class="pt-12 pb-12 sm:pt-20 sm:pb-16 lg:pt-24 lg:pb-20">
+    <section class="pt-12 pb-12 sm:pt-20 sm:pb-16 lg:pt-24 lg:pb-20 draw-rule">
       <div class="max-w-5xl">
         <p class="mask-wrap font-mono text-[11px] tracking-[0.16em] uppercase mb-5" style="color: var(--accent);">
-          <span id="hero-kicker" class="mask-line delay-1">Archival Dossier / 2026 Builder Edition</span>
+          <span id="hero-kicker" class="mask-line delay-1">PORTFOLIO &amp; FIELD DOSSIER — 2026 EDITION</span>
         </p>
-        <h1 class="font-serif text-5xl sm:text-6xl lg:text-[5.15rem] leading-[0.98] tracking-[-0.02em] font-normal mb-7">
+
+        <h1 class="font-serif text-5xl sm:text-6xl lg:text-[5.25rem] leading-[0.98] tracking-[-0.02em] font-normal mb-7">
           <span class="mask-wrap"><span class="mask-line delay-2">I build things, break things,</span></span>
           <span class="mask-wrap"><span class="mask-line delay-3">and occasionally fix the things I broke.</span></span>
         </h1>
-        <p class="mask-wrap font-serif italic text-xl sm:text-2xl lg:text-[1.75rem] leading-[1.35] max-w-3xl mb-9" style="color: var(--ink-secondary);">
+
+        <p class="mask-wrap font-serif italic text-xl sm:text-2xl lg:text-[1.75rem] leading-[1.35] max-w-3xl mb-10" style="color: var(--ink-secondary);">
           <span class="mask-line delay-4">&ldquo;You dream it, hallucinate the roadmap, and ignore the edge cases. I build it, harden it, and make sure it doesn&rsquo;t crash on launch day.&rdquo;</span>
         </p>
 
         <div class="mask-wrap">
           <div class="mask-line delay-5 flex flex-wrap items-center gap-6 sm:gap-8 font-mono text-xs tracking-[0.08em] uppercase">
-            <a href="#ledger" class="editorial-link">[ Read the Ledger ]</a>
+            <a href="#dossier" class="editorial-link">[ Read the Dossier ]</a>
+            <a href="#ledger" class="editorial-link">[ View Project Ledger ]</a>
+            <a href="./Faraj_Omar_CV.pdf" target="_blank" rel="noopener noreferrer" class="editorial-link">[ View CV ↗ ]</a>
             <button
+              type="button"
               onclick="openPitchModal()"
               class="editorial-link cursor-pointer"
               style="color: var(--accent); border-color: var(--accent);"
             >
               [ Pitch Your Delusion ]
             </button>
-            <a
-              id="hero-cv-link"
-              href="./Faraj_Omar_CV.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="editorial-link"
-            >
-              [ View CV ↗ ]
-            </a>
           </div>
-        </div>
-      </div>
-
-      <!-- Key Numbers / Proof Strip (4 hairline-divided columns, no boxes) -->
-      <div class="mt-14 sm:mt-16 rule-t draw-rule grid grid-cols-2 lg:grid-cols-4">
-        <div class="py-5 pr-4 rule-r rule-b lg:border-b-0">
-          <div class="font-serif text-3xl sm:text-4xl leading-none mb-1.5">2026</div>
-          <p class="font-mono text-[10px] tracking-[0.08em] uppercase" style="color: var(--ink-muted);">
-            Year shipped across web, mobile &amp; security
-          </p>
-        </div>
-        <div class="py-5 pl-4 lg:px-6 lg:rule-r rule-b lg:border-b-0">
-          <div class="font-serif text-3xl sm:text-4xl leading-none mb-1.5">03+</div>
-          <p class="font-mono text-[10px] tracking-[0.08em] uppercase" style="color: var(--ink-muted);">
-            Production platforms (TransportBook, SchoolFlow, Babiito)
-          </p>
-        </div>
-        <div class="py-5 pr-4 lg:px-6 rule-r">
-          <div class="font-serif text-3xl sm:text-4xl leading-none mb-1.5">VAPT</div>
-          <p class="font-mono text-[10px] tracking-[0.08em] uppercase" style="color: var(--ink-muted);">
-            Kenyatta University &amp; IGF 2026 crisis exercise
-          </p>
-        </div>
-        <div class="py-5 pl-4 lg:pl-6">
-          <div class="font-serif text-3xl sm:text-4xl leading-none mb-1.5">0px</div>
-          <p class="font-mono text-[10px] tracking-[0.08em] uppercase" style="color: var(--ink-muted);">
-            Tolerance for rounded AI Bento boxes
-          </p>
         </div>
       </div>
     </section>
 
     <!-- =====================================================================
-         SECTION 1: PROJECT LEDGER
+         SECTION 00 / THE DOSSIER (#dossier)
          ===================================================================== -->
-    <section id="ledger" class="pb-16 sm:pb-24">
+    <section id="dossier" class="py-14 sm:py-20 draw-rule">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
+
+        <!-- Left Metadata Rail (Sticky on Desktop) -->
+        <aside class="lg:col-span-4">
+          <div class="lg:sticky lg:top-28 space-y-8">
+            <div>
+              <p class="font-mono text-[10px] tracking-[0.16em] uppercase mb-1" style="color: var(--accent);">
+                Section 00
+              </p>
+              <h2 class="font-serif text-4xl sm:text-5xl font-normal leading-none">
+                The Dossier
+              </h2>
+            </div>
+
+            <dl class="rule-t font-mono text-[11px] leading-relaxed">
+              <div class="py-2.5 rule-b flex justify-between gap-4">
+                <dt style="color: var(--ink-muted);">BASE</dt>
+                <dd class="text-right">Nairobi &middot; Kisumu &middot; Kakamega, KE</dd>
+              </div>
+              <div class="py-2.5 rule-b flex justify-between gap-4">
+                <dt style="color: var(--ink-muted);">ROLE</dt>
+                <dd class="text-right">Full-Stack &amp; Security Engineer</dd>
+              </div>
+              <div class="py-2.5 rule-b flex justify-between gap-4">
+                <dt style="color: var(--ink-muted);">EMAIL</dt>
+                <dd class="text-right">
+                  <button type="button" onclick="copyText('omarfaraj355@gmail.com', 'Copied omarfaraj355@gmail.com')" class="hover:underline cursor-pointer" style="color: var(--accent);">
+                    omarfaraj355@gmail.com
+                  </button>
+                </dd>
+              </div>
+              <div class="py-2.5 rule-b flex justify-between gap-4">
+                <dt style="color: var(--ink-muted);">PHONE</dt>
+                <dd class="text-right">
+                  <button type="button" onclick="copyText('+254 705 943 110', 'Copied +254 705 943 110')" class="hover:underline cursor-pointer">
+                    +254 705 943 110
+                  </button>
+                </dd>
+              </div>
+              <div class="py-2.5 rule-b flex justify-between gap-4">
+                <dt style="color: var(--ink-muted);">GITHUB</dt>
+                <dd class="text-right">
+                  <a href="https://github.com/Omarfaraj" target="_blank" rel="noopener noreferrer" class="hover:underline">Omarfaraj ↗</a>
+                </dd>
+              </div>
+              <div class="py-2.5 rule-b flex justify-between gap-4">
+                <dt style="color: var(--ink-muted);">LINKEDIN</dt>
+                <dd class="text-right">
+                  <a href="https://www.linkedin.com/in/faraj-omar" target="_blank" rel="noopener noreferrer" class="hover:underline">Faraj Omar ↗</a>
+                </dd>
+              </div>
+              <div class="py-2.5 rule-b flex justify-between gap-4">
+                <dt style="color: var(--ink-muted);">CV</dt>
+                <dd class="text-right">
+                  <a href="./Faraj_Omar_CV.pdf" target="_blank" rel="noopener noreferrer" class="hover:underline">View</a>
+                  <span style="color: var(--ink-muted);"> / </span>
+                  <a href="./Faraj_Omar_CV.pdf" download="Faraj_Omar_CV.pdf" class="hover:underline" style="color: var(--accent);">Download PDF</a>
+                </dd>
+              </div>
+            </dl>
+
+            <!-- Quick Anchor Index inside Rail -->
+            <div class="hidden lg:block">
+              <p class="font-mono text-[10px] tracking-[0.14em] uppercase mb-3" style="color: var(--ink-muted);">
+                Jump within Dossier
+              </p>
+              <ul class="space-y-2 font-mono text-[11px] uppercase tracking-[0.06em]">
+                <li><a href="#experience" class="editorial-link">01 Experience</a></li>
+                <li><a href="#education" class="editorial-link">02 Education</a></li>
+                <li><a href="#arsenal" class="editorial-link">03 Arsenal</a></li>
+                <li><a href="#field-notes" class="editorial-link">04 Field Notes</a></li>
+                <li><a href="#references" class="editorial-link">05 References</a></li>
+              </ul>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Right Narrative Column -->
+        <div class="lg:col-span-8 space-y-14">
+
+          <!-- Opening Statement -->
+          <div class="reveal-row space-y-5">
+            <h3 class="font-serif text-3xl sm:text-4xl leading-[1.12] font-normal">
+              I&rsquo;m Faraj Omar Okech&mdash;a Software Developer and Cybersecurity Engineer based in Kenya who builds production systems and then tries to break them.
+            </h3>
+            <p class="text-sm sm:text-[15px] leading-[1.8]" style="color: var(--ink-secondary);">
+              Most portfolios try to sound like a LinkedIn press release. Mine is simpler: I operate across Nairobi, Kisumu, Kakamega, and Mombasa, writing backend services, multi-tenant architectures, and full-stack web apps that actually have to survive contact with real users, flaky networks, and payment webhooks&mdash;while keeping an offensive security lens on everything I ship.
+            </p>
+            <p class="text-sm sm:text-[15px] leading-[1.8]" style="color: var(--ink-secondary);">
+              Whether you have a half-baked 2 AM hallucination of a SaaS platform or an existing system that needs someone to find the holes before an attacker does, I bridge the gap between shipping features fast and making sure they don&rsquo;t fall over on launch day.
+            </p>
+          </div>
+
+          <!-- 01 / BACKGROUND & EXPERIENCE -->
+          <div id="experience" class="scroll-mt-24">
+            <div class="pb-3 draw-rule flex items-baseline justify-between gap-4">
+              <h4 class="font-mono text-xs tracking-[0.14em] uppercase" style="color: var(--accent);">
+                01 / Background &amp; Experience
+              </h4>
+              <span class="font-mono text-[10px] uppercase" style="color: var(--ink-muted);">CV &amp; Field Work</span>
+            </div>
+
+            <div>
+              <article class="reveal-row py-6 draw-rule grid grid-cols-1 md:grid-cols-12 gap-3">
+                <div class="md:col-span-4">
+                  <p class="font-mono text-[11px] uppercase tracking-[0.06em]" style="color: var(--ink-muted);">Jan 2024 &ndash; Mar 2024</p>
+                  <p class="font-mono text-[10px] uppercase tracking-[0.06em] mt-1" style="color: var(--ink-muted);">Mombasa, Kenya</p>
+                </div>
+                <div class="md:col-span-8 space-y-2">
+                  <h5 class="font-serif text-2xl sm:text-3xl font-normal leading-tight">
+                    Swahilipot Hub &mdash; Software Developer <span class="italic text-xl" style="color: var(--ink-secondary);">(Industrial Attachment)</span>
+                  </h5>
+                  <p class="text-sm leading-[1.7]" style="color: var(--ink-secondary);">
+                    Contributed to the development and implementation of a digital newsletter management system. Handled database organization, subscriber data migration, digital record management, technical project coordination, and participated in digital literacy workshops.
+                  </p>
+                  <p class="font-mono text-[11px]" style="color: var(--ink);">
+                    Key win: successful migration and setup maintaining data integrity and timely deployment.
+                  </p>
+                </div>
+              </article>
+
+              <article class="reveal-row py-6 draw-rule grid grid-cols-1 md:grid-cols-12 gap-3">
+                <div class="md:col-span-4">
+                  <p class="font-mono text-[11px] uppercase tracking-[0.06em]" style="color: var(--ink-muted);">2026 &middot; Active</p>
+                  <p class="font-mono text-[10px] uppercase tracking-[0.06em] mt-1" style="color: var(--ink-muted);">Multi-Tenant SaaS</p>
+                </div>
+                <div class="md:col-span-8 space-y-2">
+                  <h5 class="font-serif text-2xl sm:text-3xl font-normal leading-tight">
+                    TransportBook &mdash; Lead Builder &amp; Architect
+                  </h5>
+                  <p class="text-sm leading-[1.7]" style="color: var(--ink-secondary);">
+                    Multi-tenant transport and logistics management platform. Built Node.js and Express.js REST APIs, PostgreSQL architecture with Prisma ORM, organization-level tenancy, role-based access control (RBAC), Redis caching, Safaricom Daraja (M-Pesa) and Flutterwave payment integrations, booking/shipment tracking, Docker, Git, and Google Play Console deployment.
+                  </p>
+                </div>
+              </article>
+
+              <article class="reveal-row py-6 draw-rule grid grid-cols-1 md:grid-cols-12 gap-3">
+                <div class="md:col-span-4">
+                  <p class="font-mono text-[11px] uppercase tracking-[0.06em]" style="color: var(--ink-muted);">2026 &middot; Independent</p>
+                  <p class="font-mono text-[10px] uppercase tracking-[0.06em] mt-1" style="color: var(--ink-muted);">Client &amp; Product Builds</p>
+                </div>
+                <div class="md:col-span-8 space-y-2">
+                  <h5 class="font-serif text-2xl sm:text-3xl font-normal leading-tight">
+                    Independent &amp; Client Builds
+                  </h5>
+                  <p class="text-sm leading-[1.7]" style="color: var(--ink-secondary);">
+                    <strong>SchoolFlow</strong> (multi-tenant school management SaaS with Next.js 15.5, React 19, Redis/BullMQ, WhatsApp webhooks, and M-Pesa Daraja), <strong>Babiito Bakes &amp; Cakes</strong> (babiito.co.ke, Next.js + Supabase bakery CRM with realtime order tracking, push subscriptions, and branded receipt sequences), <strong>Tabassamu Logistics</strong> infrastructure, and regional clothing brokerage workflows linking Nairobi suppliers to buyers across Bondo, Kisumu, and Kakamega.
+                  </p>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- 02 / EDUCATION, TRAINING & CREDENTIALS -->
+          <div id="education" class="scroll-mt-24">
+            <div class="pb-3 draw-rule flex items-baseline justify-between gap-4">
+              <h4 class="font-mono text-xs tracking-[0.14em] uppercase" style="color: var(--accent);">
+                02 / Education, Training &amp; Credentials
+              </h4>
+            </div>
+
+            <div>
+              <article class="reveal-row py-5 draw-rule grid grid-cols-1 md:grid-cols-12 gap-3">
+                <div class="md:col-span-4 font-mono text-[11px] uppercase tracking-[0.06em]" style="color: var(--ink-muted);">
+                  Mar 2025 &ndash; Present
+                </div>
+                <div class="md:col-span-8 space-y-1">
+                  <h5 class="font-serif text-2xl font-normal">ISACA-IGNITE &mdash; Cybersecurity</h5>
+                  <p class="text-sm leading-[1.65]" style="color: var(--ink-secondary);">
+                    Threat identification, mitigation, risk management, and structured security assessments inside virtualized remote environments.
+                  </p>
+                </div>
+              </article>
+
+              <article class="reveal-row py-5 draw-rule grid grid-cols-1 md:grid-cols-12 gap-3">
+                <div class="md:col-span-4 font-mono text-[11px] uppercase tracking-[0.06em]" style="color: var(--ink-muted);">
+                  Sep 2022 &ndash; Nov 2024<br />Kakamega, Kenya
+                </div>
+                <div class="md:col-span-8 space-y-1">
+                  <h5 class="font-serif text-2xl font-normal">Sigalagala National Polytechnic &mdash; Certificate in ICT</h5>
+                  <p class="text-sm leading-[1.65]" style="color: var(--ink-secondary);">
+                    Web Development (HTML5, CSS3, JavaScript), Network Design &amp; Development, Computer Maintenance, Computer Graphics, and Data Entry.
+                  </p>
+                </div>
+              </article>
+
+              <article class="reveal-row py-5 draw-rule grid grid-cols-1 md:grid-cols-12 gap-3">
+                <div class="md:col-span-4 font-mono text-[11px] uppercase tracking-[0.06em]" style="color: var(--ink-muted);">
+                  Jan 2024 &ndash; Jun 2024<br />Remote &middot; Kisumu, Kenya
+                </div>
+                <div class="md:col-span-8 space-y-1">
+                  <h5 class="font-serif text-2xl font-normal">IBM &mdash; Web Development</h5>
+                  <p class="text-sm leading-[1.65]" style="color: var(--ink-secondary);">
+                    Distributed remote workflows, independent problem-solving, collaboration, and disciplined time management.
+                  </p>
+                </div>
+              </article>
+
+              <article class="reveal-row py-5 draw-rule grid grid-cols-1 md:grid-cols-12 gap-3">
+                <div class="md:col-span-4 font-mono text-[11px] uppercase tracking-[0.06em]" style="color: var(--ink-muted);">
+                  Jan 2023 &ndash; Sep 2023<br />Remote &middot; Kisumu, Kenya
+                </div>
+                <div class="md:col-span-8 space-y-1">
+                  <h5 class="font-serif text-2xl font-normal">IBM &mdash; Cybersecurity</h5>
+                  <p class="text-sm leading-[1.65]" style="color: var(--ink-secondary);">
+                    Threat identification, mitigation, security assessments, and best practices inside virtualized labs.
+                  </p>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- 03 / THE TECHNICAL ARSENAL -->
+          <div id="arsenal" class="scroll-mt-24">
+            <div class="pb-3 draw-rule">
+              <h4 class="font-mono text-xs tracking-[0.14em] uppercase" style="color: var(--accent);">
+                03 / The Technical Arsenal
+              </h4>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2">
+              <div class="reveal-row py-5 sm:pr-6 sm:rule-r draw-rule">
+                <h5 class="font-mono text-[10px] tracking-[0.14em] uppercase mb-2" style="color: var(--ink-muted);">
+                  Software Development
+                </h5>
+                <p class="text-sm leading-[1.7]" style="color: var(--ink-secondary);">
+                  JavaScript, TypeScript, React, Next.js, Node.js, Bun, Python (Django, FastAPI, Flask), C/C++ (eBPF, inotify).
+                </p>
+              </div>
+              <div class="reveal-row py-5 sm:pl-6 draw-rule">
+                <h5 class="font-mono text-[10px] tracking-[0.14em] uppercase mb-2" style="color: var(--ink-muted);">
+                  Backend &amp; Databases
+                </h5>
+                <p class="text-sm leading-[1.7]" style="color: var(--ink-secondary);">
+                  PostgreSQL, Prisma ORM, Supabase, MySQL, Redis / BullMQ, REST APIs, Safaricom Daraja, Flutterwave.
+                </p>
+              </div>
+              <div class="reveal-row py-5 sm:pr-6 sm:rule-r draw-rule">
+                <h5 class="font-mono text-[10px] tracking-[0.14em] uppercase mb-2" style="color: var(--ink-muted);">
+                  Cybersecurity &amp; Hardening
+                </h5>
+                <p class="text-sm leading-[1.7]" style="color: var(--ink-secondary);">
+                  VAPT, OWASP methodology, Kali Linux, Active Directory enumeration, network security, RLS, rate limiting, JWT verification.
+                </p>
+              </div>
+              <div class="reveal-row py-5 sm:pl-6 draw-rule">
+                <h5 class="font-mono text-[10px] tracking-[0.14em] uppercase mb-2" style="color: var(--ink-muted);">
+                  Infrastructure &amp; Tooling
+                </h5>
+                <p class="text-sm leading-[1.7]" style="color: var(--ink-secondary);">
+                  Linux (Ubuntu, Mint, Kali), Docker, Docker Compose, Git, Cloudflare/DNS, Vercel, Railway, system administration.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 04 / FIELD NOTES (OFF THE CLOCK) -->
+          <div id="field-notes" class="scroll-mt-24">
+            <div class="pb-3 draw-rule">
+              <h4 class="font-mono text-xs tracking-[0.14em] uppercase" style="color: var(--accent);">
+                04 / Field Notes (Off the Clock)
+              </h4>
+            </div>
+
+            <div class="space-y-0">
+              <div class="reveal-row py-4 draw-rule grid grid-cols-1 sm:grid-cols-12 gap-2">
+                <span class="sm:col-span-3 font-mono text-[11px] uppercase tracking-[0.06em]" style="color: var(--ink-muted);">Cooking</span>
+                <p class="sm:col-span-9 text-sm leading-[1.65]" style="color: var(--ink-secondary);">
+                  African suppers (<em>karanga</em> beef stew &amp; <em>ugali</em>) and a Kenyan whole-food routine (<em>githeri</em>, <em>uji ya wimbi</em>, <em>tangawizi</em>, <em>mchaichai</em>).
+                </p>
+              </div>
+              <div class="reveal-row py-4 draw-rule grid grid-cols-1 sm:grid-cols-12 gap-2">
+                <span class="sm:col-span-3 font-mono text-[11px] uppercase tracking-[0.06em]" style="color: var(--ink-muted);">Side Quests</span>
+                <p class="sm:col-span-9 text-sm leading-[1.65]" style="color: var(--ink-secondary);">
+                  <code class="font-mono text-xs px-1" style="background: var(--code-bg);">dle-lab</code> (4-hour BTCUSDT paper-trading bot on Railway), <code class="font-mono text-xs px-1" style="background: var(--code-bg);">anime-maker</code> (Python CLI turning scripts into Blender 3D scenes), and MediaTek Android firmware with <code class="font-mono text-xs px-1" style="background: var(--code-bg);">mtkclient</code>.
+                </p>
+              </div>
+              <div class="reveal-row py-4 draw-rule grid grid-cols-1 sm:grid-cols-12 gap-2">
+                <span class="sm:col-span-3 font-mono text-[11px] uppercase tracking-[0.06em]" style="color: var(--ink-muted);">Downtime</span>
+                <p class="sm:col-span-9 text-sm leading-[1.65]" style="color: var(--ink-secondary);">
+                  Fyodor Dostoevsky&rsquo;s <em>Crime and Punishment</em>, editing slideshows in Kdenlive, and Steam on Linux (<em>GTA: San Andreas</em>, <em>NetHack</em>).
+                </p>
+              </div>
+              <div class="reveal-row py-4 draw-rule grid grid-cols-1 sm:grid-cols-12 gap-2">
+                <span class="sm:col-span-3 font-mono text-[11px] uppercase tracking-[0.06em]" style="color: var(--ink-muted);">Setup</span>
+                <p class="sm:col-span-9 text-sm leading-[1.65]" style="color: var(--ink-secondary);">
+                  Lightweight tooling, clean architectures, and zero patience for bloated frameworks.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 05 / REFERENCES -->
+          <div id="references" class="scroll-mt-24">
+            <div class="pb-3 draw-rule">
+              <h4 class="font-mono text-xs tracking-[0.14em] uppercase" style="color: var(--accent);">
+                05 / References
+              </h4>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+              <div class="reveal-row py-5 sm:pr-6 sm:rule-r rule-b lg:border-b-0 space-y-1.5" style="border-color: var(--rule);">
+                <h5 class="font-serif text-2xl font-normal">Madam Loyce Khaukani Lusaka</h5>
+                <p class="text-xs sm:text-sm" style="color: var(--ink-secondary);">Trainer, Sigalagala National Polytechnic</p>
+                <p class="font-mono text-[11px] pt-1" style="color: var(--ink-muted);">
+                  lusakaloice@gmail.com &middot; +254 720 295 870
+                </p>
+              </div>
+              <div class="reveal-row py-5 sm:pl-6 lg:px-6 lg:rule-r rule-b lg:border-b-0 space-y-1.5" style="border-color: var(--rule);">
+                <h5 class="font-serif text-2xl font-normal">Chris Achinga</h5>
+                <p class="text-xs sm:text-sm" style="color: var(--ink-secondary);">Software Engineer, Swahilipot Hub Foundation</p>
+                <p class="font-mono text-[11px] pt-1" style="color: var(--ink-muted);">
+                  ca@swahilipothub.co.ke &middot; +254 740 428 522
+                </p>
+              </div>
+              <div class="reveal-row py-5 lg:pl-6 space-y-1.5">
+                <h5 class="font-serif text-2xl font-normal">Zaid Said</h5>
+                <p class="text-xs sm:text-sm" style="color: var(--ink-secondary);">Software Engineer, Steadfast Academy</p>
+                <p class="font-mono text-[11px] pt-1" style="color: var(--ink-muted);">
+                  zaidsaid007@gmail.com &middot; +254 703 116 448
+                </p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 01 / PROJECT LEDGER (#ledger)
+         ===================================================================== -->
+    <section id="ledger" class="py-14 sm:py-20 draw-rule">
       <div class="flex flex-wrap items-end justify-between gap-3 pb-4 draw-rule">
         <div>
           <p class="font-mono text-[10px] tracking-[0.16em] uppercase mb-1" style="color: var(--accent);">
             Section 01
           </p>
-          <h2 class="font-serif text-3xl sm:text-4xl font-normal leading-none">
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal leading-none">
             <span id="ledger-heading">Project Ledger — Builder Mode</span>
           </h2>
         </div>
 
         <button
           id="show-all-btn"
+          type="button"
           onclick="toggleShowAll()"
           class="font-mono text-[10px] sm:text-[11px] tracking-[0.1em] uppercase editorial-link cursor-pointer"
         >
@@ -653,7 +900,7 @@
         </button>
       </div>
 
-      <!-- Column labels -->
+      <!-- Column Labels -->
       <div class="hidden md:grid grid-cols-12 gap-4 py-3 draw-rule font-mono text-[10px] tracking-[0.14em] uppercase" style="color: var(--ink-muted);">
         <div class="col-span-1">No.</div>
         <div class="col-span-5">Project</div>
@@ -666,104 +913,95 @@
     </section>
 
     <!-- =====================================================================
-         SECTION 2: DIAGNOSTICS ("HOW I BREAK & FIX IT")
+         SECTION 02 / DIAGNOSTICS (#diagnostics)
          ===================================================================== -->
-    <section id="diagnostics" class="pb-16 sm:pb-24">
+    <section id="diagnostics" class="py-14 sm:py-20 draw-rule">
       <div class="pb-4 draw-rule">
         <p class="font-mono text-[10px] tracking-[0.16em] uppercase mb-1" style="color: var(--accent);">
           Section 02
         </p>
-        <h2 class="font-serif text-3xl sm:text-4xl font-normal leading-none">
+        <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal leading-none">
           Diagnostics &mdash; How I Break &amp; Fix It
         </h2>
       </div>
 
-      <div class="draw-rule">
-        <!-- D-01 -->
+      <div>
         <article class="reveal-row py-7 grid grid-cols-1 md:grid-cols-12 gap-4 draw-rule">
-          <div class="md:col-span-2 font-mono text-xs tracking-[0.1em]" style="color: var(--accent);">
-            D-01
-          </div>
+          <div class="md:col-span-2 font-mono text-xs tracking-[0.1em]" style="color: var(--accent);">D-01</div>
           <div class="md:col-span-4">
             <h3 class="font-serif text-2xl sm:text-3xl leading-tight font-normal">
-              m.server-side Route Cache Fault
+              Express Route &amp; Cache Key Fault
             </h3>
           </div>
           <div class="md:col-span-6 text-sm leading-[1.7]" style="color: var(--ink-secondary);">
-            Hunting down a <code class="font-mono text-xs px-1" style="background: var(--code-bg); color: var(--ink);">ReferenceError</code> (<code class="font-mono text-xs">clearCache</code> vs <code class="font-mono text-xs">cleaCache</code>), a <code class="font-mono text-xs">(req, resizeBy, next)</code> signature typo, and org cache key syntax while bringing up a 5-stop Kisumu&ndash;Mombasa route.
+            Resolving Express route/cache <code class="font-mono text-xs px-1" style="background: var(--code-bg);">ReferenceError</code> and org-scoped Redis keys in TransportBook (<code class="font-mono text-xs">m.server-side</code>) so multi-tenant invalidations never collide or leak stale state.
           </div>
         </article>
 
-        <!-- D-02 -->
         <article class="reveal-row py-7 grid grid-cols-1 md:grid-cols-12 gap-4 draw-rule">
-          <div class="md:col-span-2 font-mono text-xs tracking-[0.1em]" style="color: var(--accent);">
-            D-02
-          </div>
+          <div class="md:col-span-2 font-mono text-xs tracking-[0.1em]" style="color: var(--accent);">D-02</div>
           <div class="md:col-span-4">
             <h3 class="font-serif text-2xl sm:text-3xl leading-tight font-normal">
               babiito.co.ke DNS &amp; SSL Propagation
             </h3>
           </div>
           <div class="md:col-span-6 text-sm leading-[1.7]" style="color: var(--ink-secondary);">
-            Untangling Cloudflare proxy/SSL conflicts and Vercel &ldquo;Invalid Configuration&rdquo; errors without dropping live traffic.
+            Untangling Cloudflare DNS, proxy, and SSL propagation conflicts alongside Vercel &ldquo;Invalid Configuration&rdquo; errors for <code class="font-mono text-xs">babiito.co.ke</code> without dropping live customer traffic.
           </div>
         </article>
 
-        <!-- D-03 -->
         <article class="reveal-row py-7 grid grid-cols-1 md:grid-cols-12 gap-4">
-          <div class="md:col-span-2 font-mono text-xs tracking-[0.1em]" style="color: var(--accent);">
-            D-03
-          </div>
+          <div class="md:col-span-2 font-mono text-xs tracking-[0.1em]" style="color: var(--accent);">D-03</div>
           <div class="md:col-span-4">
             <h3 class="font-serif text-2xl sm:text-3xl leading-tight font-normal">
-              Supabase Security Hardening
+              Supabase RLS &amp; Rate Limiting
             </h3>
           </div>
           <div class="md:col-span-6 text-sm leading-[1.7]" style="color: var(--ink-secondary);">
-            Deploying RLS policies, idempotency locks, and verified review schemas after catching SQL Editor path syntax errors.
+            Hardening Supabase Row-Level Security (RLS) policies and multi-layer Redis IP/account rate limiting ahead of pilot onboarding.
           </div>
         </article>
       </div>
     </section>
 
     <!-- =====================================================================
-         SECTION 3: OPEN CLI & "SPOT THE BUG" MINI-CTF
+         SECTION 03 / INTERACTIVE TERMINAL & MINI-CTF (#console)
          ===================================================================== -->
-    <section id="security-lab" class="pb-20 sm:pb-24">
+    <section id="console" class="py-14 sm:py-20">
       <div class="flex flex-wrap items-end justify-between gap-3 pb-4 draw-rule">
         <div>
           <p class="font-mono text-[10px] tracking-[0.16em] uppercase mb-1" style="color: var(--accent);">
             Section 03 &mdash; Breaker Lab
           </p>
-          <h2 class="font-serif text-3xl sm:text-4xl font-normal leading-none">
-            Open CLI &amp; &ldquo;Spot the Bug&rdquo; Mini-CTF
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal leading-none">
+            Interactive Terminal &amp; Mini-CTF
           </h2>
         </div>
         <span class="font-mono text-[10px] tracking-[0.12em] uppercase" style="color: var(--ink-muted);">
-          Also reachable via Ctrl+K
+          Also reachable via CTRL+K
         </span>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 rule-b">
-        <!-- Left: Open Hairline Terminal Strip -->
-        <div id="cli-section" class="lg:col-span-6 py-6 lg:pr-8 lg:rule-r rule-b lg:border-b-0 flex flex-col justify-between">
+        <!-- Left: Open Hairline CLI Strip -->
+        <div class="lg:col-span-6 py-7 lg:pr-8 lg:rule-r rule-b lg:border-b-0 flex flex-col justify-between" style="border-color: var(--rule);">
           <div>
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div class="flex items-center justify-between mb-4">
               <span class="font-mono text-[10px] tracking-[0.14em] uppercase" style="color: var(--accent);">
-                Terminal / faraj@okech
+                Shell / faraj@thinkpad-x13
               </span>
               <span class="font-mono text-[10px]" style="color: var(--ink-muted);">
-                help · whoami · projects · stack · vapt · cv · sudo hire
+                help &middot; whoami &middot; dossier &middot; cv &middot; refs
               </span>
             </div>
 
             <div
               id="cli-output"
               onclick="document.getElementById('cli-input').focus()"
-              class="cli-scroll font-mono text-xs leading-relaxed h-48 overflow-y-auto space-y-1.5 mb-4 cursor-text"
+              class="cli-scroll font-mono text-xs leading-relaxed h-52 overflow-y-auto space-y-1.5 mb-4 cursor-text"
               style="color: var(--ink-secondary);"
             >
-              <div>Archival shell online. Type <span style="color: var(--accent);">help</span> to inspect available commands.<span class="cli-cursor" aria-hidden="true"></span></div>
+              <div>Archival shell online. Type <span style="color: var(--accent);">help</span> to list commands.<span class="cli-cursor" aria-hidden="true"></span></div>
             </div>
           </div>
 
@@ -774,7 +1012,7 @@
               type="text"
               autocomplete="off"
               spellcheck="false"
-              placeholder="type command..."
+              placeholder="help, whoami, dossier, projects, stack, vapt, cv, refs, clear, sudo hire"
               class="w-full bg-transparent outline-none"
               style="color: var(--ink);"
             />
@@ -782,7 +1020,7 @@
         </div>
 
         <!-- Right: Interactive "Spot the Bug" Mini-CTF -->
-        <div id="ctf-section" class="lg:col-span-6 py-6 lg:pl-8">
+        <div class="lg:col-span-6 py-7 lg:pl-8">
           <div class="flex items-center justify-between mb-3">
             <span class="font-mono text-[10px] tracking-[0.14em] uppercase" style="color: var(--accent);">
               Mini-CTF / Spot the Bug
@@ -791,39 +1029,32 @@
               UNSOLVED
             </span>
           </div>
-          <p class="text-xs sm:text-sm mb-4" style="color: var(--ink-secondary);">
-            Click the vulnerable line in this Express route snippet that introduces a cache-key / tenant-scoping bug:
+
+          <pre class="rule-all p-4 font-mono text-[11px] sm:text-xs leading-relaxed overflow-x-auto mb-4" style="background-color: var(--code-bg); color: var(--ink);">app.get('/api/invoices/:id', requireAuth, async (req, res) =&gt; {
+  const { rows } = await db.query(
+    `SELECT * FROM invoices WHERE id = '${req.params.id}'`
+  );
+  return res.json(rows[0] || null);
+});</pre>
+
+          <p class="font-mono text-[11px] mb-3" style="color: var(--ink-muted);">
+            Pick the real flaw in this Node.js / SQL handler:
           </p>
 
-          <div class="rule-all font-mono text-[11px] sm:text-xs leading-relaxed mb-4" style="background-color: var(--code-bg);">
-            <button type="button" onclick="checkCtfLine(1, this)" class="ctf-line">
-              <span class="w-6 shrink-0 select-none" style="color: var(--ink-muted);">1</span>
-              <span>app.delete('/api/routes/:id', requireAuth, async (req, res) =&gt; {</span>
+          <div class="space-y-2 mb-4">
+            <button type="button" onclick="checkCtf('a', this)" class="ctf-choice w-full text-left px-3.5 py-2.5 font-mono text-xs cursor-pointer">
+              A) Missing <code class="opacity-80">res.status(200)</code> before <code class="opacity-80">.json()</code>
             </button>
-            <button type="button" onclick="checkCtfLine(2, this)" class="ctf-line">
-              <span class="w-6 shrink-0 select-none" style="color: var(--ink-muted);">2</span>
-              <span>&nbsp;&nbsp;const routeId = req.params.id;</span>
+            <button type="button" onclick="checkCtf('b', this)" class="ctf-choice w-full text-left px-3.5 py-2.5 font-mono text-xs cursor-pointer">
+              B) SQL injection via string interpolation + missing tenant/org scope check (IDOR)
             </button>
-            <button type="button" onclick="checkCtfLine(3, this)" class="ctf-line">
-              <span class="w-6 shrink-0 select-none" style="color: var(--ink-muted);">3</span>
-              <span>&nbsp;&nbsp;await db.route.delete({ where: { id: routeId, orgId: req.org.id } });</span>
-            </button>
-            <button type="button" onclick="checkCtfLine(4, this)" class="ctf-line">
-              <span class="w-6 shrink-0 select-none" style="color: var(--ink-muted);">4</span>
-              <span>&nbsp;&nbsp;await redis.del(`org:$[req.org.id]:routes`);</span>
-            </button>
-            <button type="button" onclick="checkCtfLine(5, this)" class="ctf-line">
-              <span class="w-6 shrink-0 select-none" style="color: var(--ink-muted);">5</span>
-              <span>&nbsp;&nbsp;return res.status(200).json({ cleared: true });</span>
-            </button>
-            <button type="button" onclick="checkCtfLine(6, this)" class="ctf-line">
-              <span class="w-6 shrink-0 select-none" style="color: var(--ink-muted);">6</span>
-              <span>});</span>
+            <button type="button" onclick="checkCtf('c', this)" class="ctf-choice w-full text-left px-3.5 py-2.5 font-mono text-xs cursor-pointer">
+              C) Using <code class="opacity-80">const</code> instead of <code class="opacity-80">let</code> for <code class="opacity-80">rows</code>
             </button>
           </div>
 
           <p id="ctf-feedback" class="font-mono text-xs leading-relaxed" style="color: var(--ink-muted);">
-            Hint: Look closely at how the Redis cache key is interpolated.
+            Select an option above for an instant review.
           </p>
         </div>
       </div>
@@ -834,17 +1065,15 @@
        FOOTER
        ===================================================================== -->
   <footer class="rule-t mt-auto" style="background-color: var(--bg);">
-    <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 font-mono text-[11px]" style="color: var(--ink-muted);">
-      <div>Nairobi / Kisumu, Kenya &middot; UTC+3</div>
-      <div class="flex flex-wrap items-center gap-x-5 gap-y-2 uppercase tracking-[0.08em]">
-        <a id="footer-cv-view" href="./Faraj_Omar_CV.pdf" target="_blank" rel="noopener noreferrer" class="editorial-link">View CV</a>
-        <a id="footer-cv-download" href="./Faraj_Omar_CV.pdf" download="Faraj_Omar_CV.pdf" class="editorial-link">Download CV</a>
-        <a id="footer-github" href="https://github.com/Omarfaraj" target="_blank" rel="noopener noreferrer" class="editorial-link">GitHub</a>
-        <a id="footer-linkedin" href="https://www.linkedin.com/in/faraj-omar" target="_blank" rel="noopener noreferrer" class="editorial-link">LinkedIn</a>
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 font-mono text-[11px]" style="color: var(--ink-muted);">
+      <div>&copy; 2026 Faraj Omar Okech &middot; Built in Kenya</div>
+      <div class="flex flex-wrap items-center gap-5 uppercase tracking-[0.08em]">
+        <a href="./Faraj_Omar_CV.pdf" target="_blank" rel="noopener noreferrer" class="editorial-link">View CV</a>
+        <a href="./Faraj_Omar_CV.pdf" download="Faraj_Omar_CV.pdf" class="editorial-link">Download CV</a>
+        <a href="https://github.com/Omarfaraj" target="_blank" rel="noopener noreferrer" class="editorial-link">GitHub</a>
+        <a href="https://www.linkedin.com/in/faraj-omar" target="_blank" rel="noopener noreferrer" class="editorial-link">LinkedIn</a>
+        <button type="button" onclick="copyText('omarfaraj355@gmail.com', 'Copied omarfaraj355@gmail.com')" class="editorial-link cursor-pointer uppercase">Email</button>
       </div>
-      <button onclick="openCmdPalette()" class="editorial-link cursor-pointer uppercase tracking-[0.08em]">
-        Press Ctrl+K to navigate
-      </button>
     </div>
   </footer>
 
@@ -874,6 +1103,7 @@
             </h3>
           </div>
           <button
+            type="button"
             onclick="closeDossier()"
             class="font-mono text-xs tracking-[0.1em] uppercase cursor-pointer hover:opacity-70 pt-1 shrink-0"
             style="color: var(--ink-muted);"
@@ -888,7 +1118,7 @@
         </div>
 
         <div class="py-5 rule-b">
-          <h4 class="font-mono text-[10px] tracking-[0.16em] uppercase mb-2" style="color: var(--ink-muted);">Approach</h4>
+          <h4 class="font-mono text-[10px] tracking-[0.16em] uppercase mb-2" style="color: var(--ink-muted);">Architecture &amp; Build</h4>
           <p id="dossier-approach" class="text-sm leading-[1.7]" style="color: var(--ink-secondary);"></p>
         </div>
 
@@ -910,6 +1140,7 @@
       <div class="pt-5 rule-t flex items-center justify-between">
         <span class="font-mono text-[10px] tracking-[0.12em] uppercase" style="color: var(--ink-muted);">ESC to close</span>
         <button
+          type="button"
           onclick="closeDossier(); openPitchModal();"
           class="editorial-link font-mono text-xs tracking-[0.08em] uppercase cursor-pointer"
           style="color: var(--accent); border-color: var(--accent);"
@@ -921,18 +1152,18 @@
   </div>
 
   <!-- =====================================================================
-       COMMAND PALETTE MODAL (Ctrl+K / Cmd+K)
+       COMMAND PALETTE MODAL (CTRL+K / CMD+K)
        ===================================================================== -->
   <div
     id="cmd-modal"
-    class="closed fixed inset-0 z-50 items-start justify-center pt-[12vh] px-4 bg-black/60"
+    class="fixed inset-0 z-50 items-start justify-center pt-[12vh] px-4 bg-black/60"
     onclick="if (event.target === this) closeCmdPalette();"
   >
     <div
       role="dialog"
       aria-modal="true"
       aria-label="Command Palette"
-      class="w-full max-w-xl rule-all flex flex-col max-h-[70vh]"
+      class="w-full max-w-xl rule-all flex flex-col max-h-[72vh]"
       style="background-color: var(--bg-panel); color: var(--ink);"
     >
       <div class="flex items-center gap-3 px-4 py-3 rule-b">
@@ -941,7 +1172,7 @@
           id="cmd-input"
           type="text"
           autocomplete="off"
-          placeholder="Jump to mode, project dossier, diagnostics, CLI, CV..."
+          placeholder="Jump to Dossier, Experience, Education, Arsenal, Ledger, CLI, CV..."
           class="w-full bg-transparent outline-none font-mono text-xs sm:text-sm"
           style="color: var(--ink);"
         />
@@ -962,7 +1193,7 @@
        ===================================================================== -->
   <div
     id="pitch-modal"
-    class="closed fixed inset-0 z-50 items-center justify-center p-4 bg-black/60"
+    class="fixed inset-0 z-50 items-center justify-center p-4 bg-black/60"
     onclick="if (event.target === this) closePitchModal();"
   >
     <div
@@ -977,6 +1208,7 @@
           <h3 class="font-serif text-3xl sm:text-4xl font-normal leading-none">Pitch Your Delusion</h3>
         </div>
         <button
+          type="button"
           onclick="closePitchModal()"
           class="font-mono text-xs tracking-[0.1em] uppercase cursor-pointer hover:opacity-70"
           style="color: var(--ink-muted);"
@@ -986,15 +1218,15 @@
       </div>
 
       <p class="text-sm mt-4 mb-3" style="color: var(--ink-secondary);">
-        Select your project type for an instant readiness verdict:
+        Select your project type for an instant verdict:
       </p>
 
       <div class="flex flex-col mb-5">
         <button type="button" onclick="selectVibe('saas', this)" class="vibe-option text-left py-2.5 font-mono text-xs tracking-[0.06em] uppercase cursor-pointer flex justify-between">
-          <span>SaaS MVP</span><span>01</span>
+          <span>SaaS / Web App</span><span>01</span>
         </button>
         <button type="button" onclick="selectVibe('mobile', this)" class="vibe-option text-left py-2.5 font-mono text-xs tracking-[0.06em] uppercase cursor-pointer flex justify-between">
-          <span>Mobile App</span><span>02</span>
+          <span>Mobile / Play Store</span><span>02</span>
         </button>
         <button type="button" onclick="selectVibe('vapt', this)" class="vibe-option text-left py-2.5 font-mono text-xs tracking-[0.06em] uppercase cursor-pointer flex justify-between">
           <span>VAPT / Security Audit</span><span>03</span>
@@ -1012,23 +1244,25 @@
 
       <div class="flex flex-wrap items-center justify-between gap-4 pt-4 rule-t">
         <button
-          id="copy-email-btn"
-          onclick="copyEmail()"
+          type="button"
+          onclick="copyText('omarfaraj355@gmail.com', 'Copied omarfaraj355@gmail.com')"
           class="editorial-link font-mono text-xs tracking-[0.06em] cursor-pointer"
           style="color: var(--accent); border-color: var(--accent);"
         >
           Copy omarfaraj355@gmail.com
         </button>
-        <div class="flex items-center gap-5 font-mono text-xs uppercase tracking-[0.08em]">
-          <a id="mailto-link" href="mailto:omarfaraj355@gmail.com" class="editorial-link">Mail</a>
-          <a id="modal-github" href="https://github.com/Omarfaraj" target="_blank" rel="noopener noreferrer" class="editorial-link">GitHub</a>
-          <a id="modal-linkedin" href="https://www.linkedin.com/in/faraj-omar" target="_blank" rel="noopener noreferrer" class="editorial-link">LinkedIn</a>
-        </div>
+        <button
+          type="button"
+          onclick="copyText('+254 705 943 110', 'Copied +254 705 943 110')"
+          class="editorial-link font-mono text-xs tracking-[0.06em] cursor-pointer"
+        >
+          Copy +254 705 943 110
+        </button>
       </div>
     </div>
   </div>
 
-  <!-- Minimal Toast -->
+  <!-- Minimal Toast Notification -->
   <div
     id="toast"
     role="status"
@@ -1036,61 +1270,55 @@
     class="hidden-toast fixed bottom-6 right-6 z-50 px-4 py-2.5 rule-all font-mono text-xs"
     style="background-color: var(--ink); color: var(--bg);"
   >
-    Copied to clipboard.
+    Copied to clipboard
   </div>
 
   <script>
     // =========================================================================
-    // SINGLE PLACE TO CUSTOMIZE CONTACT INFO & LINKS
+    // CONFIG & UTILITIES
     // =========================================================================
     const SITE_CONFIG = {
       email: 'omarfaraj355@gmail.com',
+      phone: '+254 705 943 110',
       githubUrl: 'https://github.com/Omarfaraj',
       linkedinUrl: 'https://www.linkedin.com/in/faraj-omar',
       cvUrl: './Faraj_Omar_CV.pdf',
     };
 
-    document.getElementById('copy-email-btn').textContent = `Copy ${SITE_CONFIG.email}`;
-    document.getElementById('mailto-link').href = `mailto:${SITE_CONFIG.email}`;
-    document.getElementById('modal-github').href = SITE_CONFIG.githubUrl;
-    document.getElementById('modal-linkedin').href = SITE_CONFIG.linkedinUrl;
-    document.getElementById('footer-github').href = SITE_CONFIG.githubUrl;
-    document.getElementById('footer-linkedin').href = SITE_CONFIG.linkedinUrl;
-    document.getElementById('hero-cv-link').href = SITE_CONFIG.cvUrl;
-    document.getElementById('footer-cv-view').href = SITE_CONFIG.cvUrl;
-    document.getElementById('footer-cv-download').href = SITE_CONFIG.cvUrl;
+    function escapeHtml(str) {
+      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
 
     // =========================================================================
-    // DATA
+    // DATA: PROJECT LEDGER
     // =========================================================================
     const PROJECTS = [
-      // BUILDER MODE
       {
         mode: 'builder',
         id: 'transportbook',
         index: '01',
         title: 'TransportBook',
-        discipline: 'Logistics Platform',
-        status: 'Play Console Alpha',
-        summary: 'Multi-role logistics & parcel booking platform (Node.js, Prisma, PostgreSQL, React, Google Play Console alpha).',
-        stack: 'Node.js · Prisma · PostgreSQL · React · Google Play Console',
-        problem: 'Inter-county parcel bookings and dispatch were tracked via spreadsheets and informal messages with poor visibility across roles.',
-        approach: 'Built a multi-role API and web/mobile workflow with relational transactions in Prisma and PostgreSQL, shipped into Google Play Console alpha.',
-        outcome: 'Centralized parcel booking, dispatch, and manifest state in production.',
-        note: 'Because spreadsheets shouldn’t track inter-county cargo.'
+        discipline: 'Logistics SaaS',
+        status: 'Play Console',
+        summary: 'Multi-tenant transport and logistics management platform built with Node.js, Express.js, Prisma, PostgreSQL, Redis, M-Pesa Daraja, and Flutterwave.',
+        stack: 'Node.js · Express.js · PostgreSQL · Prisma ORM · Redis · Safaricom Daraja · Flutterwave · Docker · Google Play Console',
+        problem: 'Inter-county parcel bookings, dispatch manifests, and payments were fragmented across spreadsheets and informal messages.',
+        approach: 'Architected organization-level multi-tenancy, RBAC, REST APIs, Redis caching, transactional PostgreSQL schemas via Prisma, and East African payment rails.',
+        outcome: 'Shipped into Google Play Console with centralized booking, shipment tracking, and operational visibility.',
+        note: 'Because spreadsheets should not track inter-county cargo.'
       },
       {
         mode: 'builder',
         id: 'schoolflow',
         index: '02',
         title: 'SchoolFlow',
-        discipline: 'Multi-Tenant SaaS',
-        status: 'Hardened for Pilot',
-        summary: 'Multi-tenant school management SaaS (Next.js 15.5, React 19, Redis/BullMQ, WhatsApp webhooks, M-Pesa Daraja). Hardened with multi-layer rate limiting and PostgreSQL RLS.',
-        stack: 'Next.js 15.5 · React 19 · Redis/BullMQ · WhatsApp Webhooks · M-Pesa Daraja · PostgreSQL RLS',
-        problem: 'Schools needed strict tenant isolation, reliable payment callbacks, and automated parent notifications.',
-        approach: 'Architected async BullMQ queues, multi-layer rate limiting, idempotency locks on M-Pesa Daraja webhooks, and PostgreSQL Row-Level Security.',
-        outcome: 'Pilot-ready multi-tenant platform hardened against duplicate callbacks and noisy traffic.',
+        discipline: 'Multi-Tenant School SaaS',
+        status: 'Pilot Ready',
+        summary: 'Next.js 15.5 and React 19 multi-tenant school management SaaS with Redis/BullMQ queues, WhatsApp webhooks, and M-Pesa Daraja.',
+        stack: 'Next.js 15.5 · React 19 · PostgreSQL RLS · Redis/BullMQ · WhatsApp Webhooks · M-Pesa Daraja',
+        problem: 'Schools needed strict tenant isolation, reliable fee payment callbacks, and automated parent notifications.',
+        approach: 'Engineered async BullMQ workers, idempotency locks on payment webhooks, multi-layer rate limiting, and PostgreSQL Row-Level Security.',
+        outcome: 'Hardened ahead of pilot onboarding against duplicate webhooks and noisy traffic.',
         note: 'Webhooks always fire twice right when you assume they will not.'
       },
       {
@@ -1101,112 +1329,62 @@
         discipline: 'Bakery CRM · babiito.co.ke',
         status: 'Production',
         summary: 'Next.js + Supabase bakery CRM with realtime order tracking, push subscriptions, and branded receipt sequences.',
-        stack: 'Next.js · Supabase · Realtime · Web Push · DNS/SSL',
+        stack: 'Next.js · Supabase · Realtime · Web Push · Cloudflare DNS/SSL',
         problem: 'Custom cake orders and receipts were getting buried in manual DMs.',
-        approach: 'Shipped a realtime Supabase-backed CRM with live status updates, Web Push notifications, and sequential branded receipts.',
-        outcome: 'Live production workflow on babiito.co.ke with clean domain/SSL setup.',
+        approach: 'Built a Supabase-backed realtime CRM with live order status updates, Web Push subscriptions, and sequential branded receipts.',
+        outcome: 'Running live on babiito.co.ke with clean DNS/SSL configuration.',
         note: 'Yes, realtime pub/sub for cake orders. Zero regrets.'
       },
       {
-        mode: 'builder',
-        id: 'tabassamu',
-        index: '04',
-        title: 'Tabassamu & Regional Brokerage',
-        discipline: 'Domain & Supply Chain',
-        status: '2026 / Live',
-        summary: 'Domain setup for tabassamulogisticsltd.co.ke and regional clothing supply chain workflow (Nairobi -> Kisumu / Bondo / Kakamega).',
-        stack: 'DNS Configuration · Domain Ops · Supply Chain Workflow · Regional Logistics',
-        problem: 'Regional distribution between Nairobi and Western Kenya required structured intake and web presence.',
-        approach: 'Configured tabassamulogisticsltd.co.ke and mapped the Nairobi -> Kisumu / Bondo / Kakamega brokerage flow.',
-        outcome: 'Clean operational footing and reliable domain infrastructure.',
-        note: 'Real-world logistics beats theoretical system diagrams every day.'
-      },
-      {
-        mode: 'builder',
-        id: 'whynot',
-        index: '05',
-        title: "The 'Why Not?' Lab",
-        discipline: 'R&D / Experiments',
-        status: 'Ongoing',
-        summary: 'anime-maker (Python CLI to Blender 3D), dle-lab (automated 4h BTCUSDT bot on Railway), and NFCCW.',
-        stack: 'Python · Blender 3D CLI · Railway · BTCUSDT · NFCCW',
-        problem: 'Side curiosities deserve a place to live without forcing them into a startup pitch.',
-        approach: 'Built standalone repos including headless Blender scene automation, a scheduled 4h BTCUSDT worker on Railway, and NFCCW.',
-        outcome: 'Working prototypes that sharpened automation and systems thinking.',
-        note: 'Some code exists purely to prove a 2 AM idea compiles.'
-      },
-      // BREAKER MODE
-      {
         mode: 'breaker',
-        id: 'dpi',
-        index: '01',
+        id: 'dpi-ids',
+        index: '04',
         title: 'Algorithmic DPI & IDS',
-        discipline: 'C++17 / Active Defense',
+        discipline: 'C++17 / eBPF Security',
         status: 'Active',
         summary: 'C++17 zero-copy fastpath DPI scanner, Bloom filter, and active defense IPS with eBPF/inotify callbacks.',
-        stack: 'C++17 · Zero-Copy Fastpath · Bloom Filter · Active IPS · eBPF · inotify',
-        problem: 'Userspace packet inspection becomes a bottleneck quickly when every flow hits heavy pattern matching.',
-        approach: 'Combined zero-copy fastpath scanning with probabilistic Bloom filters and active IPS hooks using eBPF/inotify callbacks.',
-        outcome: 'Lean, low-latency inspection architecture for high-throughput traffic.',
+        stack: 'C++17 · Zero-Copy Fastpath · Bloom Filter · eBPF · inotify',
+        problem: 'Userspace packet inspection bottlenecks quickly when every flow hits heavy pattern matching.',
+        approach: 'Paired zero-copy fastpath scanning with Bloom filters and active IPS hooks via eBPF and inotify callbacks.',
+        outcome: 'Low-latency inspection architecture designed for high-throughput traffic.',
         note: 'Memory safety and speed are friends until a single pointer disagrees.'
       },
       {
         mode: 'breaker',
         id: 'ku-vapt',
-        index: '02',
+        index: '05',
         title: 'Kenyatta University VAPT',
         discipline: 'Penetration Testing',
         status: 'Completed',
-        summary: 'Vulnerability assessment, penetration testing, and remediation reporting.',
-        stack: 'VAPT · OWASP · API Testing · Remediation Reporting',
-        problem: 'Web and API endpoints needed structured testing to uncover vulnerabilities before exploitation.',
-        approach: 'Executed scoped reconnaissance, manual logic testing, risk rating, and clear developer-focused remediation reports.',
-        outcome: 'Actionable findings delivered with reproducible steps and fix guidance.',
+        summary: 'Vulnerability assessment, penetration testing, and developer-focused remediation reporting.',
+        stack: 'VAPT · OWASP · API Security Testing · Risk Rating · Remediation Reporting',
+        problem: 'Web and API endpoints needed structured testing to surface security gaps before exploitation.',
+        approach: 'Executed scoped reconnaissance, manual business-logic testing, severity rating, and actionable remediation steps.',
+        outcome: 'Delivered clear findings and reproducible proof-of-concept notes.',
         note: 'Never trust a client-side role check. Ever.'
       },
       {
-        mode: 'breaker',
-        id: 'igf-odpc',
-        index: '03',
-        title: 'IGF 2026 & ODPC Compliance',
-        discipline: 'Crisis Ops & Governance',
-        status: '2026 / Field',
-        summary: 'Nairobi Youth Cybersecurity Training crisis exercise at KICC and Kitale VTC ODPC compliance registration.',
-        stack: 'IGF 2026 · KICC Crisis Exercise · ODPC Compliance · Kitale VTC',
-        problem: 'Technical controls need governance and calm incident response behind them.',
-        approach: 'Participated in the KICC crisis simulation and supported ODPC compliance registration for Kitale VTC.',
-        outcome: 'Practical alignment between technical hardening and Kenya data protection obligations.',
-        note: 'Tabletop exercises expose how fast playbooks vanish under a ticking clock.'
-      },
-      {
-        mode: 'breaker',
-        id: 'phishguard',
-        index: '04',
-        title: 'PhishGuard AI & OverTheWire',
-        discipline: 'Detection & Wargames',
-        status: 'Continuous',
-        summary: 'Python ML phishing detection backend and Leviathan wargame progression.',
-        stack: 'Python · ML Backend · Phishing Detection · OverTheWire Leviathan',
-        problem: 'Staying sharp requires balancing automated detection engineering with hands-on exploitation practice.',
-        approach: 'Developed a Python ML backend for phishing classification alongside ongoing OverTheWire Leviathan challenges.',
-        outcome: 'Sharper intuition for both attacker tradecraft and automated triage.',
-        note: 'Reading vulnerable code is the fastest way to stop writing it.'
+        mode: 'builder',
+        id: 'whynot',
+        index: '06',
+        title: "The 'Why Not?' Lab",
+        discipline: 'Experiments & CLI',
+        status: 'Ongoing',
+        summary: 'anime-maker (Python CLI to Blender 3D), dle-lab (4h BTCUSDT paper-trading bot on Railway), and NFCCW.',
+        stack: 'Python · Blender 3D CLI · Railway · BTCUSDT · NFCCW',
+        problem: 'Curiosity projects deserve a home without pretending every weekend script is a SaaS startup.',
+        approach: 'Built standalone automation tools including headless Blender scene generation and scheduled trading workers.',
+        outcome: 'Working prototypes that sharpened CLI, automation, and systems instincts.',
+        note: 'Some code exists purely to prove a 2 AM idea compiles.'
       }
     ];
 
     const VIBE_VERDICTS = {
-      saas: 'READY. Bring one clear workflow and a paying user. I will handle the multi-tenancy, queues, and edge cases.',
+      saas: 'READY. Bring one clear workflow and a real user. I will handle the multi-tenancy, queues, and edge cases.',
       mobile: 'READY. We can ship cleanly to Google Play without it feeling like a slow wrapped webview.',
       vapt: 'PREFERRED. Send the scope and written authorization. I will break it politely before someone else does it loudly.',
-      napkin: 'CAUTION. Snap a photo of the napkin, boil it down to three sentences, and we will turn the 2 AM hallucination into a real v1.'
+      napkin: 'CAUTION. Snap a photo of the napkin, boil it down to three sentences, and we will turn the hallucination into a real v1.'
     };
-
-    // =========================================================================
-    // UTILITIES
-    // =========================================================================
-    function escapeHtml(str) {
-      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-    }
 
     // =========================================================================
     // LIVE EAT CLOCK (Africa/Nairobi)
@@ -1221,9 +1399,11 @@
           second: '2-digit',
           hour12: false
         }).format(now);
-        document.getElementById('eat-clock').textContent = `KISUMU / NAIROBI · ${timeStr} EAT`;
+        document.getElementById('eat-clock').textContent = `${timeStr} EAT`;
         document.getElementById('eat-clock-mobile').textContent = `${timeStr.slice(0, 5)} EAT`;
-      } catch (e) {}
+      } catch (e) {
+        document.getElementById('eat-clock').textContent = 'EAT';
+      }
     }
     setInterval(updateClock, 1000);
     updateClock();
@@ -1273,8 +1453,8 @@
           : 'Project Ledger — Breaker Mode';
 
         document.getElementById('hero-kicker').textContent = isBuilder
-          ? 'Archival Dossier / 2026 Builder Edition'
-          : 'Archival Dossier / 2026 Breaker Edition';
+          ? 'PORTFOLIO & FIELD DOSSIER — 2026 EDITION'
+          : 'OFFENSIVE SECURITY & SYSTEMS DOSSIER — 2026 EDITION';
 
         requestAnimationFrame(positionUnderline);
         renderLedger();
@@ -1286,17 +1466,17 @@
       }
 
       document.body.classList.add('mode-switching');
-      if (wipe) wipe.classList.add('active');
+      wipe.classList.add('active');
       setTimeout(() => {
         applyMode();
         document.body.classList.remove('mode-switching');
-        if (wipe) wipe.classList.remove('active');
+        wipe.classList.remove('active');
       }, 170);
     }
 
     function toggleShowAll() {
       showAll = !showAll;
-      showAllBtn.textContent = showAll ? 'Filter by Active Mode' : 'Show All Records';
+      showAllBtn.textContent = showAll ? 'Prioritize Active Mode' : 'Show All Records';
       ledgerHeading.textContent = showAll
         ? 'Project Ledger — All Records'
         : (currentMode === 'builder' ? 'Project Ledger — Builder Mode' : 'Project Ledger — Breaker Mode');
@@ -1312,22 +1492,26 @@
     // =========================================================================
     function renderLedger() {
       const container = document.getElementById('ledger-rows');
-      const items = showAll ? PROJECTS : PROJECTS.filter((p) => p.mode === currentMode);
+      const items = showAll
+        ? PROJECTS
+        : [...PROJECTS].sort((a, b) => (a.mode === currentMode ? -1 : 1) - (b.mode === currentMode ? -1 : 1));
+
       container.innerHTML = '';
 
       items.forEach((item, idx) => {
-        const key = `${item.mode}-${item.id}`;
+        const isMuted = !showAll && item.mode !== currentMode;
         const row = document.createElement('div');
-        row.className = 'draw-rule reveal-row';
-        row.style.transitionDelay = `${idx * 45}ms`;
+        row.className = `draw-rule reveal-row${isMuted ? ' is-muted' : ''}`;
+        row.style.transitionDelay = `${idx * 40}ms`;
+
         row.innerHTML = `
           <button
             type="button"
-            onclick="toggleRow('${key}', this)"
+            onclick="toggleRow('${item.id}', this)"
             aria-expanded="false"
             class="ledger-trigger w-full text-left py-5 md:py-6 grid grid-cols-12 gap-3 md:gap-4 items-baseline cursor-pointer"
           >
-            <div class="col-span-2 md:col-span-1 font-mono text-xs ledger-index" style="color: var(--ink-muted);">
+            <div class="col-span-2 md:col-span-1 font-mono text-xs" style="color: ${item.mode === currentMode ? 'var(--accent)' : 'var(--ink-muted)'};">
               ${item.index}
             </div>
             <div class="col-span-8 md:col-span-5">
@@ -1349,12 +1533,12 @@
             </div>
           </button>
 
-          <div id="acc-${key}" class="accordion-body">
+          <div id="acc-${item.id}" class="accordion-body">
             <div class="accordion-inner">
               <div class="grid grid-cols-1 md:grid-cols-12 gap-6 pb-7 pt-1">
                 <div class="hidden md:block md:col-span-1"></div>
                 <div class="md:col-span-6 space-y-3">
-                  <p class="text-sm leading-[1.7] max-w-[60ch]" style="color: var(--ink-secondary);">${escapeHtml(item.summary)}</p>
+                  <p class="text-sm leading-[1.7]" style="color: var(--ink-secondary);">${escapeHtml(item.summary)}</p>
                   <p class="font-serif italic text-lg" style="color: var(--ink);">&ldquo;${escapeHtml(item.note)}&rdquo;</p>
                 </div>
                 <div class="md:col-span-5 flex flex-col justify-between gap-4">
@@ -1362,11 +1546,11 @@
                   <div>
                     <button
                       type="button"
-                      onclick="openDossier('${item.mode}', '${item.id}')"
+                      onclick="openDossier('${item.id}')"
                       class="editorial-link font-mono text-xs tracking-[0.08em] uppercase cursor-pointer"
                       style="color: var(--accent); border-color: var(--accent);"
                     >
-                      [ Open Full Dossier &rarr; ]
+                      Open Full Dossier &rarr;
                     </button>
                   </div>
                 </div>
@@ -1380,8 +1564,8 @@
       observeAnimatedElements();
     }
 
-    function toggleRow(key, btn) {
-      const panel = document.getElementById(`acc-${key}`);
+    function toggleRow(id, btn) {
+      const panel = document.getElementById(`acc-${id}`);
       const icon = btn.querySelector('.expand-icon');
       const isOpen = panel.classList.contains('open');
 
@@ -1404,11 +1588,11 @@
     // =========================================================================
     const dossierOverlay = document.getElementById('dossier-overlay');
 
-    function openDossier(mode, id) {
-      const item = PROJECTS.find((p) => p.mode === mode && p.id === id);
+    function openDossier(id) {
+      const item = PROJECTS.find((p) => p.id === id);
       if (!item) return;
 
-      document.getElementById('dossier-meta').textContent = `${mode.toUpperCase()} / DOSSIER ${item.index} · ${item.status}`;
+      document.getElementById('dossier-meta').textContent = `${item.mode.toUpperCase()} / DOSSIER ${item.index} · ${item.status}`;
       document.getElementById('dossier-title').textContent = item.title;
       document.getElementById('dossier-problem').textContent = item.problem;
       document.getElementById('dossier-approach').textContent = item.approach;
@@ -1436,15 +1620,17 @@
     let historyIdx = -1;
 
     const CLI_RESPONSES = {
-      help: 'Commands: help, whoami, projects, stack, vapt, cv, clear, sudo hire',
-      whoami: 'Faraj Omar Okech — Software Engineer & Security Practitioner (Kisumu / Nairobi, KE).',
-      projects: 'Builder: TransportBook, SchoolFlow, Babiito, Tabassamu, Why Not Lab. Breaker: Algorithmic DPI/IDS, KU VAPT, IGF 2026 & ODPC, PhishGuard AI.',
-      stack: 'Next.js 15.5 · React 19 · Node.js · Prisma · PostgreSQL · Supabase · Redis/BullMQ · M-Pesa Daraja · C++17 · eBPF · Python.',
-      vapt: 'Kenyatta University VAPT, IGF 2026 Nairobi Youth Cybersecurity Training (KICC), Kitale VTC ODPC compliance.',
+      help: 'Commands: help, whoami, dossier, projects, stack, vapt, cv, refs, clear, sudo hire',
+      whoami: 'Faraj Omar Okech — Software Developer & Cybersecurity Engineer (Nairobi / Kisumu / Kakamega, KE).',
+      dossier: `Base: Kenya | Role: Full-Stack & Security Engineer | Email: ${SITE_CONFIG.email}`,
+      projects: '01 TransportBook | 02 SchoolFlow | 03 Babiito Bakes & Cakes | 04 Algorithmic DPI & IDS | 05 Kenyatta Univ VAPT | 06 Why Not? Lab',
+      stack: 'JS/TS · React · Next.js 15.5 · Node.js · Bun · Python · C/C++ (eBPF) · PostgreSQL · Prisma · Supabase · Redis/BullMQ · Daraja · Flutterwave.',
+      vapt: 'ISACA-IGNITE (2025–Present) · IBM Cybersecurity (2023) · Kenyatta University VAPT · OWASP · Kali Linux · RLS & rate limiting.',
       cv: () => `CV: <a href="${SITE_CONFIG.cvUrl}" target="_blank" rel="noopener noreferrer" class="editorial-link" style="color: var(--accent);">View Faraj_Omar_CV.pdf ↗</a> · <a href="${SITE_CONFIG.cvUrl}" download="Faraj_Omar_CV.pdf" class="editorial-link">Download</a>`,
+      refs: '1) Madam Loyce Khaukani Lusaka (lusakaloice@gmail.com) | 2) Chris Achinga (ca@swahilipothub.co.ke) | 3) Zaid Said (zaidsaid007@gmail.com · +254 703 116 448)',
       'sudo hire': () => {
-        setTimeout(() => openPitchModal(), 380);
-        return '[sudo] permission granted — launching Pitch Your Delusion modal...';
+        setTimeout(() => openPitchModal(), 360);
+        return '[sudo] permission granted — opening Pitch Your Delusion modal...';
       }
     };
 
@@ -1508,29 +1694,31 @@
     // =========================================================================
     let ctfSolved = false;
 
-    function checkCtfLine(lineNum, btn) {
+    function checkCtf(choice, btn) {
       if (ctfSolved) return;
       const feedback = document.getElementById('ctf-feedback');
       const status = document.getElementById('ctf-status');
 
-      document.querySelectorAll('.ctf-line').forEach((el) => el.classList.remove('wrong', 'correct'));
+      document.querySelectorAll('.ctf-choice').forEach((el) => el.classList.remove('wrong', 'correct'));
 
-      if (lineNum === 4) {
+      if (choice === 'b') {
         btn.classList.add('correct');
         ctfSolved = true;
         status.textContent = 'SOLVED';
         status.style.color = 'var(--accent)';
         feedback.style.color = 'var(--ink)';
-        feedback.textContent = 'Nice catch. `org:$[req.org.id]:routes` uses square brackets instead of curly braces `${req.org.id}` — so every tenant shares the literal stale key. You are officially overqualified for half the PR reviews on the internet.';
+        feedback.textContent = 'Spot on. Interpolating req.params.id directly into SQL is a textbook injection hole, and skipping orgId/tenant scoping turns it into an IDOR. Use parameterized queries ($1) and always bind the tenant.';
       } else {
         btn.classList.add('wrong');
         feedback.style.color = 'var(--accent)';
-        feedback.textContent = `Line ${lineNum} looks fine. Keep looking — check how the cache key string is interpolated.`;
+        feedback.textContent = choice === 'a'
+          ? 'Nope. Express defaults to 200 OK. You are worried about style while someone dumps the invoices table.'
+          : 'Nope. const is totally fine here. Look at the SQL string and who is allowed to read that invoice.';
       }
     }
 
     // =========================================================================
-    // COMMAND PALETTE (Ctrl+K / Cmd+K)
+    // COMMAND PALETTE (CTRL+K / CMD+K)
     // =========================================================================
     const cmdModal = document.getElementById('cmd-modal');
     const cmdInput = document.getElementById('cmd-input');
@@ -1539,27 +1727,29 @@
     let cmdActiveIndex = 0;
 
     function buildCmdItems() {
-      const base = [
-        { label: 'Switch to 01 Builder Mode', tag: 'MODE', action: () => setMode('builder') },
-        { label: 'Switch to 02 Breaker Mode', tag: 'MODE', action: () => setMode('breaker') },
-        { label: 'Jump to Diagnostics (How I Break & Fix It)', tag: 'SECTION', action: () => document.getElementById('diagnostics').scrollIntoView({ behavior: 'smooth' }) },
-        { label: 'Jump to Open CLI Terminal', tag: 'LAB', action: () => { document.getElementById('cli-section').scrollIntoView({ behavior: 'smooth' }); setTimeout(() => cliInput.focus(), 350); } },
-        { label: 'Jump to Spot the Bug Mini-CTF', tag: 'CTF', action: () => document.getElementById('ctf-section').scrollIntoView({ behavior: 'smooth' }) },
-        { label: 'Open Pitch Your Delusion Modal', tag: 'CONTACT', action: () => openPitchModal() },
+      const nav = [
+        { label: '00 / The Dossier (About & Metadata)', tag: 'SECTION', action: () => document.getElementById('dossier').scrollIntoView({ behavior: 'smooth' }) },
+        { label: '01 / Background & Experience', tag: 'DOSSIER', action: () => document.getElementById('experience').scrollIntoView({ behavior: 'smooth' }) },
+        { label: '02 / Education, Training & Credentials', tag: 'DOSSIER', action: () => document.getElementById('education').scrollIntoView({ behavior: 'smooth' }) },
+        { label: '03 / The Technical Arsenal', tag: 'DOSSIER', action: () => document.getElementById('arsenal').scrollIntoView({ behavior: 'smooth' }) },
+        { label: '04 / Field Notes (Off the Clock)', tag: 'DOSSIER', action: () => document.getElementById('field-notes').scrollIntoView({ behavior: 'smooth' }) },
+        { label: '05 / References', tag: 'DOSSIER', action: () => document.getElementById('references').scrollIntoView({ behavior: 'smooth' }) },
+        { label: 'Project Ledger', tag: 'SECTION', action: () => document.getElementById('ledger').scrollIntoView({ behavior: 'smooth' }) },
+        { label: 'Diagnostics (How I Break & Fix It)', tag: 'SECTION', action: () => document.getElementById('diagnostics').scrollIntoView({ behavior: 'smooth' }) },
+        { label: 'Interactive Terminal & Mini-CTF', tag: 'LAB', action: () => { document.getElementById('console').scrollIntoView({ behavior: 'smooth' }); setTimeout(() => cliInput.focus(), 350); } },
+        { label: 'Switch to Builder Mode', tag: 'MODE', action: () => setMode('builder') },
+        { label: 'Switch to Breaker Mode', tag: 'MODE', action: () => setMode('breaker') },
         { label: 'View CV (Faraj_Omar_CV.pdf)', tag: 'CV', action: () => window.open(SITE_CONFIG.cvUrl, '_blank', 'noopener,noreferrer') },
-        { label: 'Copy Email Address', tag: 'CONTACT', action: () => copyEmail() }
+        { label: 'Open Pitch Your Delusion Modal', tag: 'CONTACT', action: () => openPitchModal() }
       ];
 
-      const dossierItems = PROJECTS.map((p) => ({
-        label: `${p.index} / ${p.title} (${p.discipline})`,
+      const projectLinks = PROJECTS.map((p) => ({
+        label: `Dossier ${p.index} / ${p.title}`,
         tag: p.mode.toUpperCase(),
-        action: () => {
-          setMode(p.mode);
-          openDossier(p.mode, p.id);
-        }
+        action: () => openDossier(p.id)
       }));
 
-      return [...base, ...dossierItems];
+      return [...nav, ...projectLinks];
     }
 
     function renderCmdList(query = '') {
@@ -1572,7 +1762,7 @@
       cmdActiveIndex = 0;
       cmdList.innerHTML = '';
 
-      if (cmdItems.length === 0) {
+      if (!cmdItems.length) {
         cmdList.innerHTML = `<div class="px-4 py-6 font-mono text-xs" style="color: var(--ink-muted);">No matching records for "${escapeHtml(query)}".</div>`;
         return;
       }
@@ -1599,7 +1789,6 @@
     }
 
     function openCmdPalette() {
-      cmdModal.classList.remove('closed');
       cmdModal.classList.add('open');
       cmdInput.value = '';
       renderCmdList('');
@@ -1608,7 +1797,6 @@
 
     function closeCmdPalette() {
       cmdModal.classList.remove('open');
-      cmdModal.classList.add('closed');
     }
 
     cmdInput.addEventListener('input', (e) => renderCmdList(e.target.value));
@@ -1634,30 +1822,30 @@
     });
 
     // =========================================================================
-    // PITCH MODAL & TOAST
+    // PITCH MODAL & CLIPBOARD TOAST
     // =========================================================================
     const pitchModal = document.getElementById('pitch-modal');
-    const toast = document.getElementById('toast');
-    let toastTimer = null;
 
     function openPitchModal() {
-      pitchModal.classList.remove('closed');
       pitchModal.classList.add('open');
     }
 
     function closePitchModal() {
       pitchModal.classList.remove('open');
-      pitchModal.classList.add('closed');
     }
 
     function selectVibe(key, btn) {
       document.querySelectorAll('.vibe-option').forEach((el) => el.classList.remove('selected'));
       btn.classList.add('selected');
-      document.getElementById('verdict-text').textContent = VIBE_VERDICTS[key];
+      const verdict = document.getElementById('verdict-text');
+      verdict.style.color = 'var(--ink)';
+      verdict.textContent = VIBE_VERDICTS[key] || '';
     }
 
-    function showToast(msg) {
-      toast.textContent = msg;
+    let toastTimer;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
       toast.classList.remove('hidden-toast');
       toast.classList.add('show-toast');
       clearTimeout(toastTimer);
@@ -1667,30 +1855,32 @@
       }, 2200);
     }
 
-    async function copyEmail() {
-      const email = SITE_CONFIG.email;
+    async function copyText(text, label) {
       try {
         if (navigator.clipboard && window.isSecureContext) {
-          await navigator.clipboard.writeText(email);
+          await navigator.clipboard.writeText(text);
         } else {
-          const temp = document.createElement('textarea');
-          temp.value = email;
-          temp.style.position = 'fixed';
-          temp.style.opacity = '0';
-          document.body.appendChild(temp);
-          temp.select();
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
           document.execCommand('copy');
-          document.body.removeChild(temp);
+          document.body.removeChild(ta);
         }
-        showToast(`Copied ${email}`);
-      } catch (err) {
-        showToast(`Copy failed — use ${email}`);
+        showToast(label || `Copied ${text}`);
+      } catch (e) {
+        showToast(text);
       }
     }
 
-    // Global keyboard shortcuts
+    // =========================================================================
+    // GLOBAL KEYBOARD SHORTCUTS
+    // =========================================================================
     document.addEventListener('keydown', (e) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
         if (cmdModal.classList.contains('open')) {
           closeCmdPalette();
@@ -1705,11 +1895,10 @@
     });
 
     // =========================================================================
-    // SCROLL PROGRESS HAIRLINE & INTERSECTION OBSERVER
+    // READING PROGRESS HAIRLINE & INTERSECTION OBSERVER
     // =========================================================================
     const readingProgress = document.getElementById('reading-progress');
     function updateReadingProgress() {
-      if (!readingProgress) return;
       const scrollTop = window.scrollY || document.documentElement.scrollTop;
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
       const progress = docHeight > 0 ? Math.min(Math.max(scrollTop / docHeight, 0), 1) : 0;
@@ -1727,7 +1916,7 @@
           }
         });
       },
-      { threshold: 0.12, rootMargin: '0px 0px -32px 0px' }
+      { threshold: 0.1, rootMargin: '0px 0px -28px 0px' }
     );
 
     function observeAnimatedElements() {
@@ -1738,6 +1927,9 @@
       });
     }
 
+    // =========================================================================
+    // BOOT
+    // =========================================================================
     let initialMode = 'builder';
     try {
       const saved = localStorage.getItem('faraj_portfolio_mode');
@@ -1753,7 +1945,6 @@
       });
     });
     window.addEventListener('resize', positionUnderline);
-    setMode(initialMode);
   </script>
 </body>
 </html>
